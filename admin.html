@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYBORG PONIES - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-hot: #FF1493;
+            --pink-neon: #FF69B4;
+            --purple-electric: #BF00FF;
+            --cyan-neon: #00FFFF;
+            --mint-glow: #39FF14;
+            --gold-warm: #FFD700;
+            --coral-bright: #FF6F61;
+            --bg-void: #0A0010;
+            --bg-deep: #0D001A;
+            --bg-purple: #1A0033;
+            --bg-card: rgba(26, 0, 51, 0.85);
+            --text-primary: #FFFFFF;
+            --text-secondary: #DDA0DD;
+            --text-muted: #9B7DB8;
+            --border-subtle: rgba(255, 20, 147, 0.3);
+            --font-tech: 'Orbitron', sans-serif;
+            --font-body: 'Quicksand', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-void);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        /* Login Screen */
+        #login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, rgba(191,0,255,0.08) 0%, transparent 60%);
+        }
+        .login-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 50px 40px;
+            width: 400px;
+            max-width: 90vw;
+            text-align: center;
+        }
+        .login-box h1 {
+            font-family: var(--font-tech);
+            font-size: 1.4rem;
+            color: var(--pink-hot);
+            margin-bottom: 8px;
+            letter-spacing: 0.1em;
+        }
+        .login-box p { color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem; }
+        .login-box input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(26, 0, 51, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 20px;
+        }
+        .login-box input:focus { border-color: var(--pink-hot); }
+        .login-error { color: var(--coral-bright); font-size: 0.85rem; margin-bottom: 15px; display: none; }
+        /* Admin Layout */
+        #admin-app { display: none; }
+        .admin-header {
+            background: rgba(10, 0, 16, 0.95);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .admin-header h1 {
+            font-family: var(--font-tech);
+            font-size: 1rem;
+            color: var(--pink-hot);
+            letter-spacing: 0.1em;
+        }
+        .admin-header-actions { display: flex; gap: 10px; align-items: center; }
+        .admin-body { display: flex; min-height: calc(100vh - 60px); }
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background: rgba(13, 0, 26, 0.95);
+            border-right: 1px solid var(--border-subtle);
+            padding: 20px 0;
+            flex-shrink: 0;
+        }
+        .sidebar-item {
+            display: block;
+            width: 100%;
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-tech);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-item:hover { color: var(--pink-neon); background: rgba(255,20,147,0.05); }
+        .sidebar-item.active {
+            color: var(--cyan-neon);
+            border-left-color: var(--cyan-neon);
+            background: rgba(0,255,255,0.05);
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: calc(100vh - 60px);
+        }
+        .panel { display: none; }
+        .panel.active { display: block; }
+        .panel-title {
+            font-family: var(--font-tech);
+            font-size: 1.2rem;
+            color: var(--cyan-neon);
+            margin-bottom: 5px;
+            letter-spacing: 0.1em;
+        }
+        .panel-subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 30px; }
+        /* Buttons */
+        .btn {
+            font-family: var(--font-tech);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink-hot), var(--purple-electric));
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(255,20,147,0.3); }
+        .btn-secondary {
+            background: transparent;
+            color: var(--cyan-neon);
+            border: 1px solid var(--cyan-neon);
+        }
+        .btn-secondary:hover { background: rgba(0,255,255,0.1); }
+        .btn-danger {
+            background: transparent;
+            color: var(--coral-bright);
+            border: 1px solid var(--coral-bright);
+        }
+        .btn-danger:hover { background: rgba(255,111,97,0.15); }
+        .btn-success {
+            background: transparent;
+            color: var(--mint-glow);
+            border: 1px solid var(--mint-glow);
+        }
+        .btn-success:hover { background: rgba(57,255,20,0.1); }
+        .btn-small { font-size: 0.6rem; padding: 6px 14px; }
+        /* Form Elements */
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-family: var(--font-tech);
+            font-size: 0.65rem;
+            color: var(--cyan-neon);
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(26, 0, 51, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--pink-hot);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        /* Cards */
+        .item-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.2s;
+        }
+        .item-card:hover { border-color: var(--pink-neon); }
+        .item-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .item-card-header h3 {
+            font-family: var(--font-tech);
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            letter-spacing: 0.05em;
+        }
+        .item-card-actions { display: flex; gap: 8px; }
+        .item-card-body { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; }
+        .item-card-body img {
+            max-width: 120px;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-subtle);
+        }
+        /* Grid Layout for gallery/merch cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        .cards-grid .item-card { margin-bottom: 0; }
+        /* Image Upload */
+        .upload-area {
+            border: 2px dashed var(--border-subtle);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 15px;
+        }
+        .upload-area:hover { border-color: var(--pink-hot); background: rgba(255,20,147,0.03); }
+        .upload-area p { color: var(--text-muted); font-size: 0.85rem; }
+        .upload-area input[type="file"] { display: none; }
+        .upload-preview {
+            max-width: 200px;
+            margin: 10px auto;
+            border-radius: 6px;
+        }
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10,0,16,0.9);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: var(--bg-purple);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 35px;
+            width: 700px;
+            max-width: 90vw;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal-box h2 {
+            font-family: var(--font-tech);
+            font-size: 1rem;
+            color: var(--pink-neon);
+            margin-bottom: 20px;
+            letter-spacing: 0.1em;
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px; right: 16px;
+            background: none; border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .modal-close:hover { color: var(--pink-hot); }
+        .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px; }
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px; right: 20px;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-family: var(--font-tech);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: white;
+            z-index: 300;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast.success { background: var(--bg-purple); border: 1px solid var(--mint-glow); }
+        .toast.error { background: var(--bg-purple); border: 1px solid var(--coral-bright); }
+        /* Config Section */
+        .config-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .config-section h3 {
+            font-family: var(--font-tech);
+            font-size: 0.8rem;
+            color: var(--pink-neon);
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        /* Drag handle */
+        .drag-handle {
+            cursor: grab;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            user-select: none;
+            margin-right: 10px;
+        }
+        .drag-handle:active { cursor: grabbing; }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-body { flex-direction: column; }
+            .sidebar { width: 100%; display: flex; overflow-x: auto; padding: 0; }
+            .sidebar-item { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; padding: 12px 18px; }
+            .sidebar-item.active { border-bottom-color: var(--cyan-neon); border-left: none; }
+            .main-content { max-height: none; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>ADMIN ACCESS</h1>
+            <p>MYBORG PONIES Command Center</p>
+            <div class="login-error" id="login-error">Invalid access code</div>
+            <input type="password" id="login-password" placeholder="Enter admin password" autofocus>
+            <button class="btn btn-primary" style="width:100%;padding:14px;" onclick="doLogin()">AUTHENTICATE</button>
+        </div>
+    </div>
+
+    <!-- Admin App -->
+    <div id="admin-app">
+        <header class="admin-header">
+            <h1>MYBORG PONIES // ADMIN</h1>
+            <div class="admin-header-actions">
+                <a href="/" class="btn btn-secondary btn-small" target="_blank">VIEW SITE</a>
+                <button class="btn btn-danger btn-small" onclick="doLogout()">LOGOUT</button>
+            </div>
+        </header>
+        <div class="admin-body">
+            <nav class="sidebar">
+                <button class="sidebar-item active" data-panel="characters">CHARACTERS</button>
+                <button class="sidebar-item" data-panel="stories">STORIES</button>
+                <button class="sidebar-item" data-panel="gallery">GALLERY</button>
+                <button class="sidebar-item" data-panel="merch">MERCH</button>
+                <button class="sidebar-item" data-panel="hero">HERO / LOGO</button>
+                <button class="sidebar-item" data-panel="saga">SAGA / LORE</button>
+                <button class="sidebar-item" data-panel="footer">FOOTER</button>
+                <button class="sidebar-item" data-panel="settings">SETTINGS</button>
+            </nav>
+            <div class="main-content">
+
+                <!-- Characters Panel -->
+                <div class="panel active" id="panel-characters">
+                    <h2 class="panel-title">CHARACTERS</h2>
+                    <p class="panel-subtitle">Manage the Myborg Pony roster</p>
+                    <button class="btn btn-primary" onclick="openCharacterModal()">+ ADD CHARACTER</button>
+                    <div id="characters-list" style="margin-top:20px;"></div>
+                </div>
+
+                <!-- Stories Panel -->
+                <div class="panel" id="panel-stories">
+                    <h2 class="panel-title">DATA LOGS / STORIES</h2>
+                    <p class="panel-subtitle">Manage story entries</p>
+                    <button class="btn btn-primary" onclick="openStoryModal()">+ ADD STORY</button>
+                    <div id="stories-list" style="margin-top:20px;"></div>
+                </div>
+
+                <!-- Gallery Panel -->
+                <div class="panel" id="panel-gallery">
+                    <h2 class="panel-title">GALLERY</h2>
+                    <p class="panel-subtitle">Manage gallery images</p>
+                    <button class="btn btn-primary" onclick="openGalleryModal()">+ ADD IMAGE</button>
+                    <div id="gallery-list" class="cards-grid" style="margin-top:20px;"></div>
+                </div>
+
+                <!-- Merch Panel -->
+                <div class="panel" id="panel-merch">
+                    <h2 class="panel-title">MERCH DEPOT</h2>
+                    <p class="panel-subtitle">Manage merchandise items</p>
+                    <button class="btn btn-primary" onclick="openMerchModal()">+ ADD ITEM</button>
+                    <div id="merch-list" class="cards-grid" style="margin-top:20px;"></div>
+                </div>
+
+                <!-- Hero Panel -->
+                <div class="panel" id="panel-hero">
+                    <h2 class="panel-title">HERO / LOGO</h2>
+                    <p class="panel-subtitle">Manage the hero section and main title</p>
+                    <div id="hero-form"></div>
+                </div>
+
+                <!-- Saga Panel -->
+                <div class="panel" id="panel-saga">
+                    <h2 class="panel-title">SAGA / LORE</h2>
+                    <p class="panel-subtitle">Manage world lore and faction descriptions</p>
+                    <div id="saga-form"></div>
+                </div>
+
+                <!-- Footer Panel -->
+                <div class="panel" id="panel-footer">
+                    <h2 class="panel-title">FOOTER</h2>
+                    <p class="panel-subtitle">Manage footer content and links</p>
+                    <div id="footer-form"></div>
+                </div>
+
+                <!-- Settings Panel -->
+                <div class="panel" id="panel-settings">
+                    <h2 class="panel-title">SETTINGS</h2>
+                    <p class="panel-subtitle">Admin configuration</p>
+                    <div class="config-section">
+                        <h3>CHANGE PASSWORD</h3>
+                        <div class="form-group">
+                            <label>NEW PASSWORD</label>
+                            <input type="password" id="new-password" placeholder="Min 6 characters">
+                        </div>
+                        <div class="form-group">
+                            <label>CONFIRM PASSWORD</label>
+                            <input type="password" id="confirm-password" placeholder="Re-enter password">
+                        </div>
+                        <button class="btn btn-primary" onclick="changePassword()">UPDATE PASSWORD</button>
+                    </div>
+                    <div class="config-section">
+                        <h3>FEATURED SECTION (NEON STABLE)</h3>
+                        <div id="featured-form"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+    // ===== STATE =====
+    let token = localStorage.getItem('admin_token') || '';
+    let siteConfig = {};
+
+    // ===== AUTH =====
+    async function doLogin() {
+        const pw = document.getElementById('login-password').value;
+        try {
+            const res = await api('/api/admin/login', 'POST', { password: pw });
+            token = res.token;
+            localStorage.setItem('admin_token', token);
+            showApp();
+        } catch (e) {
+            document.getElementById('login-error').style.display = 'block';
+            document.getElementById('login-error').textContent = e.message || 'Invalid password';
+        }
+    }
+
+    document.getElementById('login-password').addEventListener('keydown', e => {
+        if (e.key === 'Enter') doLogin();
+    });
+
+    function doLogout() {
+        api('/api/admin/logout', 'POST').catch(() => {});
+        token = '';
+        localStorage.removeItem('admin_token');
+        document.getElementById('admin-app').style.display = 'none';
+        document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    async function checkAuth() {
+        if (!token) return false;
+        try {
+            await api('/api/admin/characters', 'GET');
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    async function showApp() {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('admin-app').style.display = 'block';
+        await loadAll();
+    }
+
+    // ===== API HELPER =====
+    async function api(url, method = 'GET', body = null) {
+        const opts = {
+            method,
+            headers: { 'Content-Type': 'application/json' }
+        };
+        if (token) opts.headers['x-admin-token'] = token;
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch(url, opts);
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({ error: 'Request failed' }));
+            throw new Error(err.error || 'Request failed');
+        }
+        return res.json();
+    }
+
+    async function uploadImage(type, file) {
+        const form = new FormData();
+        form.append('image', file);
+        const res = await fetch(`/api/admin/upload/${type}`, {
+            method: 'POST',
+            headers: { 'x-admin-token': token },
+            body: form
+        });
+        if (!res.ok) throw new Error('Upload failed');
+        return res.json();
+    }
+
+    // ===== TOAST =====
+    function toast(msg, type = 'success') {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = `toast ${type} show`;
+        setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // ===== MODAL =====
+    function openModal(html) {
+        document.getElementById('modal-content').innerHTML = html;
+        document.getElementById('modal').classList.add('active');
+    }
+    function closeModal() {
+        document.getElementById('modal').classList.remove('active');
+    }
+
+    // ===== SIDEBAR NAV =====
+    document.querySelectorAll('.sidebar-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+        });
+    });
+
+    // ===== LOAD ALL DATA =====
+    async function loadAll() {
+        try {
+            siteConfig = await api('/api/admin/site-config', 'GET');
+        } catch { siteConfig = {}; }
+        await Promise.all([
+            loadCharacters(),
+            loadStories(),
+            loadGallery(),
+            loadMerch()
+        ]);
+        renderHeroForm();
+        renderSagaForm();
+        renderFooterForm();
+        renderFeaturedForm();
+    }
+
+    // ==============================
+    // CHARACTERS
+    // ==============================
+    let characters = [];
+
+    async function loadCharacters() {
+        try { characters = await api('/api/admin/characters', 'GET'); } catch { characters = []; }
+        renderCharacters();
+    }
+
+    function renderCharacters() {
+        const el = document.getElementById('characters-list');
+        if (!characters.length) { el.innerHTML = '<p style="color:var(--text-muted)">No characters yet.</p>'; return; }
+        el.innerHTML = characters.map(c => `
+            <div class="item-card">
+                <div class="item-card-header">
+                    <h3>${esc(c.name)}</h3>
+                    <div class="item-card-actions">
+                        <button class="btn btn-secondary btn-small" onclick="openCharacterModal('${c.id}')">EDIT</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteCharacter('${c.id}')">DELETE</button>
+                    </div>
+                </div>
+                <div class="item-card-body">
+                    <img src="${esc(c.image)}" alt="${esc(c.alt || c.name)}" onerror="this.style.display='none'">
+                    <p>${esc(c.description)}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function openCharacterModal(id) {
+        const c = id ? characters.find(x => x.id === id) : null;
+        const isEdit = !!c;
+        openModal(`
+            <h2>${isEdit ? 'EDIT' : 'ADD'} CHARACTER</h2>
+            <div class="form-group">
+                <label>CHARACTER NAME</label>
+                <input type="text" id="m-char-name" value="${isEdit ? esc(c.name) : ''}" placeholder="e.g. SPARKLE CIRCUIT">
+            </div>
+            <div class="form-group">
+                <label>CHARACTER ID (slug)</label>
+                <input type="text" id="m-char-id" value="${isEdit ? esc(c.id) : ''}" placeholder="auto-generated from name" ${isEdit ? 'readonly style="opacity:0.6"' : ''}>
+            </div>
+            <div class="form-group">
+                <label>DESCRIPTION</label>
+                <textarea id="m-char-desc" rows="4" placeholder="Character bio/description">${isEdit ? esc(c.description) : ''}</textarea>
+            </div>
+            <div class="form-group">
+                <label>IMAGE</label>
+                <div class="upload-area" onclick="document.getElementById('m-char-file').click()">
+                    ${c && c.image ? `<img src="${esc(c.image)}" class="upload-preview" id="m-char-preview">` : '<p>Click to upload character image</p>'}
+                    <input type="file" id="m-char-file" accept="image/*" onchange="previewCharImage(this)">
+                </div>
+                <input type="text" id="m-char-image" value="${isEdit ? esc(c.image) : ''}" placeholder="Or enter image path manually">
+            </div>
+            <div class="form-group">
+                <label>ALT TEXT</label>
+                <input type="text" id="m-char-alt" value="${isEdit ? esc(c.alt || '') : ''}" placeholder="Image alt text">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">CANCEL</button>
+                <button class="btn btn-primary" onclick="saveCharacter('${id || ''}')">${isEdit ? 'UPDATE' : 'ADD'}</button>
+            </div>
+        `);
+    }
+
+    async function previewCharImage(input) {
+        if (input.files && input.files[0]) {
+            try {
+                const result = await uploadImage('characters', input.files[0]);
+                document.getElementById('m-char-image').value = result.path;
+                const existing = document.getElementById('m-char-preview');
+                if (existing) { existing.src = result.path; }
+                else {
+                    const area = input.parentElement;
+                    area.innerHTML = `<img src="${result.path}" class="upload-preview" id="m-char-preview"><input type="file" id="m-char-file" accept="image/*" onchange="previewCharImage(this)">`;
+                }
+                toast('Image uploaded');
+            } catch (e) { toast('Upload failed: ' + e.message, 'error'); }
+        }
+    }
+
+    async function saveCharacter(id) {
+        const data = {
+            name: document.getElementById('m-char-name').value.trim(),
+            id: document.getElementById('m-char-id').value.trim() || undefined,
+            description: document.getElementById('m-char-desc').value.trim(),
+            image: document.getElementById('m-char-image').value.trim(),
+            alt: document.getElementById('m-char-alt').value.trim()
+        };
+        if (!data.name) { toast('Name is required', 'error'); return; }
+        try {
+            if (id) {
+                await api(`/api/admin/characters/${id}`, 'PUT', data);
+                toast('Character updated');
+            } else {
+                await api('/api/admin/characters', 'POST', data);
+                toast('Character added');
+            }
+            closeModal();
+            await loadCharacters();
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    async function deleteCharacter(id) {
+        if (!confirm('Delete this character?')) return;
+        try {
+            await api(`/api/admin/characters/${id}`, 'DELETE');
+            toast('Character deleted');
+            await loadCharacters();
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    // ==============================
+    // STORIES
+    // ==============================
+    let stories = [];
+
+    async function loadStories() {
+        try { stories = await api('/api/admin/stories', 'GET'); } catch { stories = []; }
+        renderStories();
+    }
+
+    function renderStories() {
+        const el = document.getElementById('stories-list');
+        if (!stories.length) { el.innerHTML = '<p style="color:var(--text-muted)">No stories yet.</p>'; return; }
+        el.innerHTML = stories.map(s => `
+            <div class="item-card">
+                <div class="item-card-header">
+                    <h3>${esc(s.title)}</h3>
+                    <div class="item-card-actions">
+                        <button class="btn btn-secondary btn-small" onclick="openStoryModal('${s.id}')">EDIT</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteStory('${s.id}')">DELETE</button>
+                    </div>
+                </div>
+                <div class="item-card-body">
+                    <p><strong>Author:</strong> ${esc(s.author)} | <strong>Date:</strong> ${esc(s.dateDisplay || s.date)} | <strong>Likes:</strong> ${s.likes || 0}</p>
+                    <p><strong>Tags:</strong> ${(s.tags || []).join(', ')}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function openStoryModal(id) {
+        const s = id ? stories.find(x => x.id === id) : null;
+        const isEdit = !!s;
+        openModal(`
+            <h2>${isEdit ? 'EDIT' : 'ADD'} STORY</h2>
+            <div class="form-group">
+                <label>TITLE</label>
+                <input type="text" id="m-story-title" value="${isEdit ? esc(s.title) : ''}">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>AUTHOR</label>
+                    <input type="text" id="m-story-author" value="${isEdit ? esc(s.author) : ''}">
+                </div>
+                <div class="form-group">
+                    <label>DATE (YYYY-MM-DD)</label>
+                    <input type="date" id="m-story-date" value="${isEdit ? s.date : new Date().toISOString().split('T')[0]}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>DISPLAY DATE (e.g. JAN 15, 2026)</label>
+                    <input type="text" id="m-story-dateDisplay" value="${isEdit ? esc(s.dateDisplay || '') : ''}">
+                </div>
+                <div class="form-group">
+                    <label>LIKES</label>
+                    <input type="number" id="m-story-likes" value="${isEdit ? s.likes || 0 : 0}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>TAGS (comma-separated)</label>
+                <input type="text" id="m-story-tags" value="${isEdit ? (s.tags || []).join(', ') : ''}" placeholder="e.g. Action, Sparkle Circuit, Scrap Yard">
+            </div>
+            <div class="form-group">
+                <label>EXCERPT (shown on card)</label>
+                <textarea id="m-story-excerpt" rows="3">${isEdit ? esc(s.excerpt || '') : ''}</textarea>
+            </div>
+            <div class="form-group">
+                <label>FULL CONTENT (HTML)</label>
+                <textarea id="m-story-content" rows="12">${isEdit ? esc(s.content || '') : ''}</textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">CANCEL</button>
+                <button class="btn btn-primary" onclick="saveStory('${id || ''}')">${isEdit ? 'UPDATE' : 'ADD'}</button>
+            </div>
+        `);
+    }
+
+    async function saveStory(id) {
+        const dateVal = document.getElementById('m-story-date').value;
+        const data = {
+            title: document.getElementById('m-story-title').value.trim(),
+            author: document.getElementById('m-story-author').value.trim(),
+            date: dateVal,
+            dateDisplay: document.getElementById('m-story-dateDisplay').value.trim() || formatDateDisplay(dateVal),
+            dateFormatted: formatDateLong(dateVal),
+            likes: parseInt(document.getElementById('m-story-likes').value) || 0,
+            tags: document.getElementById('m-story-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+            excerpt: document.getElementById('m-story-excerpt').value.trim(),
+            content: document.getElementById('m-story-content').value.trim()
+        };
+        if (!data.title) { toast('Title is required', 'error'); return; }
+        try {
+            if (id) {
+                await api(`/api/admin/stories/${id}`, 'PUT', data);
+                toast('Story updated');
+            } else {
+                await api('/api/admin/stories', 'POST', data);
+                toast('Story added');
+            }
+            closeModal();
+            await loadStories();
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    async function deleteStory(id) {
+        if (!confirm('Delete this story?')) return;
+        try {
+            await api(`/api/admin/stories/${id}`, 'DELETE');
+            toast('Story deleted');
+            await loadStories();
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    // ==============================
+    // GALLERY
+    // ==============================
+    let gallery = [];
+
+    async function loadGallery() {
+        try { gallery = await api('/api/admin/gallery', 'GET'); } catch { gallery = []; }
+        renderGallery();
+    }
+
+    function renderGallery() {
+        const el = document.getElementById('gallery-list');
+        if (!gallery.length) { el.innerHTML = '<p style="color:var(--text-muted)">No gallery images yet.</p>'; return; }
+        el.innerHTML = gallery.map(g => `
+            <div class="item-card">
+                <div class="item-card-header">
+                    <h3>${esc(g.alt || 'Image')}</h3>
+                    <div class="item-card-actions">
+                        <button class="btn btn-secondary btn-small" onclick="openGalleryModal('${g.id}')">EDIT</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteGallery('${g.id}')">DELETE</button>
+                    </div>
+                </div>
+                <div class="item-card-body">
+                    <img src="${esc(g.image)}" alt="${esc(g.alt)}" onerror="this.style.display='none'" style="max-width:100%;max-height:150px;object-fit:cover;">
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function openGalleryModal(id) {
+        const g = id ? gallery.find(x => x.id === id) : null;
+        const isEdit = !!g;
+        openModal(`
+            <h2>${isEdit ? 'EDIT' : 'ADD'} GALLERY IMAGE</h2>
+            <div class="form-group">
+                <label>IMAGE</label>
+                <div class="upload-area" onclick="document.getElementById('m-gal-file').click()">
+                    ${g && g.image ? `<img src="${esc(g.image)}" class="upload-preview" id="m-gal-preview">` : '<p>Click to upload gallery image</p>'}
+                    <input type="file" id="m-gal-file" accept="image/*" onchange="previewGalImage(this)">
+                </div>
+                <input type="text" id="m-gal-image" value="${isEdit ? esc(g.image) : ''}" placeholder="Or enter image path">
+            </div>
+            <div class="form-group">
+                <label>ALT TEXT / CAPTION</label>
+                <input type="text" id="m-gal-alt" value="${isEdit ? esc(g.alt || '') : ''}" placeholder="Image description">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">CANCEL</button>
+                <button class="btn btn-primary" onclick="saveGallery('${id || ''}')">${isEdit ? 'UPDATE' : 'ADD'}</button>
+            </div>
+        `);
+    }
+
+    async function previewGalImage(input) {
+        if (input.files && input.files[0]) {
+            try {
+                const result = await uploadImage('gallery', input.files[0]);
+                document.getElementById('m-gal-image').value = result.path;
+                const existing = document.getElementById('m-gal-preview');
+                if (existing) { existing.src = result.path; }
+                else {
+                    const area = input.parentElement;
+                    area.innerHTML = `<img src="${result.path}" class="upload-preview" id="m-gal-preview"><input type="file" id="m-gal-file" accept="image/*" onchange="previewGalImage(this)">`;
+                }
+                toast('Image uploaded');
+            } catch (e) { toast('Upload failed', 'error'); }
+        }
+    }
+
+    async function saveGallery(id) {
+        const data = {
+            image: document.getElementById('m-gal-image').value.trim(),
+            alt: document.getElementById('m-gal-alt').value.trim()
+        };
+        if (!data.image) { toast('Image is required', 'error'); return; }
+        try {
+            if (id) {
+                await api(`/api/admin/gallery/${id}`, 'PUT', data);
+                toast('Gallery image updated');
+            } else {
+                await api('/api/admin/gallery', 'POST', data);
+                toast('Gallery image added');
+            }
+            closeModal();
+            await loadGallery();
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    async function deleteGallery(id) {
+        if (!confirm('Delete this gallery image?')) return;
+        try {
+            await api(`/api/admin/gallery/${id}`, 'DELETE');
+            toast('Image deleted');
+            await loadGallery();
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    // ==============================
+    // MERCH
+    // ==============================
+    let merch = [];
+
+    async function loadMerch() {
+        try { merch = await api('/api/admin/merch', 'GET'); } catch { merch = []; }
+        renderMerch();
+    }
+
+    function renderMerch() {
+        const el = document.getElementById('merch-list');
+        if (!merch.length) { el.innerHTML = '<p style="color:var(--text-muted)">No merch items yet.</p>'; return; }
+        el.innerHTML = merch.map(m => `
+            <div class="item-card">
+                <div class="item-card-header">
+                    <h3>${esc(m.name)}</h3>
+                    <div class="item-card-actions">
+                        <button class="btn btn-secondary btn-small" onclick="openMerchModal('${m.id}')">EDIT</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteMerch('${m.id}')">DELETE</button>
+                    </div>
+                </div>
+                <div class="item-card-body">
+                    <img src="${esc(m.image)}" alt="${esc(m.alt || m.name)}" onerror="this.style.display='none'">
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function openMerchModal(id) {
+        const m = id ? merch.find(x => x.id === id) : null;
+        const isEdit = !!m;
+        openModal(`
+            <h2>${isEdit ? 'EDIT' : 'ADD'} MERCH ITEM</h2>
+            <div class="form-group">
+                <label>ITEM NAME</label>
+                <input type="text" id="m-merch-name" value="${isEdit ? esc(m.name) : ''}" placeholder="e.g. SPARKLE CIRCUIT TEE">
+            </div>
+            <div class="form-group">
+                <label>IMAGE</label>
+                <div class="upload-area" onclick="document.getElementById('m-merch-file').click()">
+                    ${m && m.image ? `<img src="${esc(m.image)}" class="upload-preview" id="m-merch-preview">` : '<p>Click to upload merch image</p>'}
+                    <input type="file" id="m-merch-file" accept="image/*" onchange="previewMerchImage(this)">
+                </div>
+                <input type="text" id="m-merch-image" value="${isEdit ? esc(m.image) : ''}" placeholder="Or enter image path">
+            </div>
+            <div class="form-group">
+                <label>ALT TEXT</label>
+                <input type="text" id="m-merch-alt" value="${isEdit ? esc(m.alt || '') : ''}">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">CANCEL</button>
+                <button class="btn btn-primary" onclick="saveMerch('${id || ''}')">${isEdit ? 'UPDATE' : 'ADD'}</button>
+            </div>
+        `);
+    }
+
+    async function previewMerchImage(input) {
+        if (input.files && input.files[0]) {
+            try {
+                const result = await uploadImage('merch', input.files[0]);
+                document.getElementById('m-merch-image').value = result.path;
+                const existing = document.getElementById('m-merch-preview');
+                if (existing) { existing.src = result.path; }
+                else {
+                    const area = input.parentElement;
+                    area.innerHTML = `<img src="${result.path}" class="upload-preview" id="m-merch-preview"><input type="file" id="m-merch-file" accept="image/*" onchange="previewMerchImage(this)">`;
+                }
+                toast('Image uploaded');
+            } catch (e) { toast('Upload failed', 'error'); }
+        }
+    }
+
+    async function saveMerch(id) {
+        const data = {
+            name: document.getElementById('m-merch-name').value.trim(),
+            image: document.getElementById('m-merch-image').value.trim(),
+            alt: document.getElementById('m-merch-alt').value.trim()
+        };
+        if (!data.name) { toast('Name is required', 'error'); return; }
+        try {
+            if (id) {
+                await api(`/api/admin/merch/${id}`, 'PUT', data);
+                toast('Merch item updated');
+            } else {
+                await api('/api/admin/merch', 'POST', data);
+                toast('Merch item added');
+            }
+            closeModal();
+            await loadMerch();
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    async function deleteMerch(id) {
+        if (!confirm('Delete this merch item?')) return;
+        try {
+            await api(`/api/admin/merch/${id}`, 'DELETE');
+            toast('Merch item deleted');
+            await loadMerch();
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    // ==============================
+    // HERO / LOGO CONFIG
+    // ==============================
+    function renderHeroForm() {
+        const h = siteConfig.hero || {};
+        document.getElementById('hero-form').innerHTML = `
+            <div class="config-section">
+                <h3>TITLE LOGO</h3>
+                <div class="form-group">
+                    <label>LOGO IMAGE</label>
+                    <div class="upload-area" onclick="document.getElementById('hero-logo-file').click()">
+                        ${h.logo ? `<img src="${esc(h.logo)}" class="upload-preview" id="hero-logo-preview">` : '<p>Click to upload logo</p>'}
+                        <input type="file" id="hero-logo-file" accept="image/*" onchange="uploadHeroLogo(this)">
+                    </div>
+                    <input type="text" id="cfg-hero-logo" value="${esc(h.logo || '')}">
+                </div>
+                <div class="form-group">
+                    <label>BADGE TEXT</label>
+                    <input type="text" id="cfg-hero-badge" value="${esc(h.badge || '')}">
+                </div>
+                <div class="form-group">
+                    <label>SUBTITLE</label>
+                    <input type="text" id="cfg-hero-subtitle" value="${esc(h.subtitle || '')}">
+                </div>
+                <div class="form-group">
+                    <label>TAGLINE</label>
+                    <input type="text" id="cfg-hero-tagline" value="${esc(h.tagline || '')}">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>PRIMARY BUTTON TEXT</label>
+                        <input type="text" id="cfg-hero-cta1-text" value="${esc((h.ctaPrimary || {}).text || '')}">
+                    </div>
+                    <div class="form-group">
+                        <label>PRIMARY BUTTON LINK</label>
+                        <input type="text" id="cfg-hero-cta1-href" value="${esc((h.ctaPrimary || {}).href || '')}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>SECONDARY BUTTON TEXT</label>
+                        <input type="text" id="cfg-hero-cta2-text" value="${esc((h.ctaSecondary || {}).text || '')}">
+                    </div>
+                    <div class="form-group">
+                        <label>SECONDARY BUTTON LINK</label>
+                        <input type="text" id="cfg-hero-cta2-href" value="${esc((h.ctaSecondary || {}).href || '')}">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveHeroConfig()">SAVE HERO SETTINGS</button>
+            </div>
+        `;
+    }
+
+    async function uploadHeroLogo(input) {
+        if (input.files && input.files[0]) {
+            try {
+                const result = await uploadImage('hero', input.files[0]);
+                document.getElementById('cfg-hero-logo').value = result.path;
+                const prev = document.getElementById('hero-logo-preview');
+                if (prev) prev.src = result.path;
+                toast('Logo uploaded');
+            } catch (e) { toast('Upload failed', 'error'); }
+        }
+    }
+
+    async function saveHeroConfig() {
+        siteConfig.hero = {
+            badge: document.getElementById('cfg-hero-badge').value.trim(),
+            logo: document.getElementById('cfg-hero-logo').value.trim(),
+            subtitle: document.getElementById('cfg-hero-subtitle').value.trim(),
+            tagline: document.getElementById('cfg-hero-tagline').value.trim(),
+            ctaPrimary: {
+                text: document.getElementById('cfg-hero-cta1-text').value.trim(),
+                href: document.getElementById('cfg-hero-cta1-href').value.trim()
+            },
+            ctaSecondary: {
+                text: document.getElementById('cfg-hero-cta2-text').value.trim(),
+                href: document.getElementById('cfg-hero-cta2-href').value.trim()
+            }
+        };
+        try {
+            await api('/api/admin/site-config', 'PUT', siteConfig);
+            toast('Hero settings saved');
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    // ==============================
+    // SAGA / LORE CONFIG
+    // ==============================
+    function renderSagaForm() {
+        const s = siteConfig.saga || {};
+        const factions = s.factions || [];
+        document.getElementById('saga-form').innerHTML = `
+            <div class="config-section">
+                <h3>SAGA HEADER</h3>
+                <div class="form-group">
+                    <label>SECTION TITLE</label>
+                    <input type="text" id="cfg-saga-title" value="${esc(s.title || '')}">
+                </div>
+                <div class="form-group">
+                    <label>SECTION SUBTITLE</label>
+                    <input type="text" id="cfg-saga-subtitle" value="${esc(s.subtitle || '')}">
+                </div>
+                <div class="form-group">
+                    <label>INTRO TEXT (HTML)</label>
+                    <textarea id="cfg-saga-intro" rows="6">${esc(s.intro || '')}</textarea>
+                </div>
+            </div>
+            ${factions.map((f, i) => `
+            <div class="config-section">
+                <h3>FACTION: ${esc(f.name)}</h3>
+                <div class="form-group">
+                    <label>FACTION NAME</label>
+                    <input type="text" id="cfg-faction-name-${i}" value="${esc(f.name || '')}">
+                </div>
+                <div class="form-group">
+                    <label>ICON (HTML entity)</label>
+                    <input type="text" id="cfg-faction-icon-${i}" value="${esc(f.icon || '')}">
+                </div>
+                <div class="form-group">
+                    <label>CSS CLASS</label>
+                    <input type="text" id="cfg-faction-css-${i}" value="${esc(f.cssClass || '')}">
+                </div>
+                <div class="form-group">
+                    <label>DESCRIPTION (HTML)</label>
+                    <textarea id="cfg-faction-desc-${i}" rows="4">${esc(f.description || '')}</textarea>
+                </div>
+            </div>
+            `).join('')}
+            <button class="btn btn-primary" onclick="saveSagaConfig()">SAVE SAGA SETTINGS</button>
+        `;
+    }
+
+    async function saveSagaConfig() {
+        const factions = (siteConfig.saga || {}).factions || [];
+        const updatedFactions = factions.map((f, i) => ({
+            id: f.id,
+            name: document.getElementById(`cfg-faction-name-${i}`).value.trim(),
+            icon: document.getElementById(`cfg-faction-icon-${i}`).value.trim(),
+            cssClass: document.getElementById(`cfg-faction-css-${i}`).value.trim(),
+            description: document.getElementById(`cfg-faction-desc-${i}`).value.trim()
+        }));
+        siteConfig.saga = {
+            title: document.getElementById('cfg-saga-title').value.trim(),
+            subtitle: document.getElementById('cfg-saga-subtitle').value.trim(),
+            intro: document.getElementById('cfg-saga-intro').value.trim(),
+            factions: updatedFactions
+        };
+        try {
+            await api('/api/admin/site-config', 'PUT', siteConfig);
+            toast('Saga settings saved');
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    // ==============================
+    // FOOTER CONFIG
+    // ==============================
+    function renderFooterForm() {
+        const f = siteConfig.footer || {};
+        const links = f.socialLinks || [];
+        document.getElementById('footer-form').innerHTML = `
+            <div class="config-section">
+                <h3>FOOTER CONTENT</h3>
+                <div class="form-group">
+                    <label>ABOUT TEXT (HTML)</label>
+                    <textarea id="cfg-footer-about" rows="3">${esc(f.about || '')}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>TAGLINE</label>
+                    <input type="text" id="cfg-footer-tagline" value="${esc(f.tagline || '')}">
+                </div>
+                <div class="form-group">
+                    <label>COPYRIGHT (HTML)</label>
+                    <input type="text" id="cfg-footer-copyright" value="${esc(f.copyright || '')}">
+                </div>
+            </div>
+            <div class="config-section">
+                <h3>SOCIAL LINKS</h3>
+                <div id="social-links-list">
+                    ${links.map((l, i) => `
+                    <div class="form-row" style="margin-bottom:10px;">
+                        <div class="form-group" style="margin-bottom:0">
+                            <input type="text" id="cfg-social-name-${i}" value="${esc(l.name || '')}" placeholder="Link name">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <input type="text" id="cfg-social-url-${i}" value="${esc(l.url || '')}" placeholder="URL">
+                        </div>
+                    </div>
+                    `).join('')}
+                </div>
+                <button class="btn btn-secondary btn-small" onclick="addSocialLink()" style="margin-top:10px;">+ ADD LINK</button>
+            </div>
+            <button class="btn btn-primary" onclick="saveFooterConfig()">SAVE FOOTER SETTINGS</button>
+        `;
+    }
+
+    let socialLinkCount;
+    function addSocialLink() {
+        const links = (siteConfig.footer || {}).socialLinks || [];
+        if (!socialLinkCount) socialLinkCount = links.length;
+        const i = socialLinkCount++;
+        const container = document.getElementById('social-links-list');
+        const div = document.createElement('div');
+        div.className = 'form-row';
+        div.style.marginBottom = '10px';
+        div.innerHTML = `
+            <div class="form-group" style="margin-bottom:0">
+                <input type="text" id="cfg-social-name-${i}" value="" placeholder="Link name">
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+                <input type="text" id="cfg-social-url-${i}" value="" placeholder="URL">
+            </div>
+        `;
+        container.appendChild(div);
+    }
+
+    async function saveFooterConfig() {
+        const socialLinks = [];
+        let i = 0;
+        while (document.getElementById(`cfg-social-name-${i}`)) {
+            const name = document.getElementById(`cfg-social-name-${i}`).value.trim();
+            const url = document.getElementById(`cfg-social-url-${i}`).value.trim();
+            if (name || url) socialLinks.push({ name, url });
+            i++;
+        }
+        siteConfig.footer = {
+            about: document.getElementById('cfg-footer-about').value.trim(),
+            tagline: document.getElementById('cfg-footer-tagline').value.trim(),
+            copyright: document.getElementById('cfg-footer-copyright').value.trim(),
+            socialLinks
+        };
+        try {
+            await api('/api/admin/site-config', 'PUT', siteConfig);
+            toast('Footer settings saved');
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    // ==============================
+    // FEATURED SECTION CONFIG
+    // ==============================
+    function renderFeaturedForm() {
+        const f = siteConfig.featured || {};
+        document.getElementById('featured-form').innerHTML = `
+            <div class="form-group">
+                <label>SECTION TITLE</label>
+                <input type="text" id="cfg-feat-title" value="${esc(f.title || '')}">
+            </div>
+            <div class="form-group">
+                <label>SUBTITLE</label>
+                <input type="text" id="cfg-feat-subtitle" value="${esc(f.subtitle || '')}">
+            </div>
+            <div class="form-group">
+                <label>IMAGE</label>
+                <div class="upload-area" onclick="document.getElementById('feat-img-file').click()">
+                    ${f.image ? `<img src="${esc(f.image)}" class="upload-preview" id="feat-img-preview">` : '<p>Click to upload</p>'}
+                    <input type="file" id="feat-img-file" accept="image/*" onchange="uploadFeaturedImage(this)">
+                </div>
+                <input type="text" id="cfg-feat-image" value="${esc(f.image || '')}">
+            </div>
+            <div class="form-group">
+                <label>ALT TEXT</label>
+                <input type="text" id="cfg-feat-alt" value="${esc(f.alt || '')}">
+            </div>
+            <div class="form-group">
+                <label>DESCRIPTION</label>
+                <textarea id="cfg-feat-desc" rows="4">${esc(f.description || '')}</textarea>
+            </div>
+            <button class="btn btn-primary" onclick="saveFeaturedConfig()">SAVE FEATURED SETTINGS</button>
+        `;
+    }
+
+    async function uploadFeaturedImage(input) {
+        if (input.files && input.files[0]) {
+            try {
+                const result = await uploadImage('hero', input.files[0]);
+                document.getElementById('cfg-feat-image').value = result.path;
+                const prev = document.getElementById('feat-img-preview');
+                if (prev) prev.src = result.path;
+                toast('Image uploaded');
+            } catch (e) { toast('Upload failed', 'error'); }
+        }
+    }
+
+    async function saveFeaturedConfig() {
+        siteConfig.featured = {
+            title: document.getElementById('cfg-feat-title').value.trim(),
+            subtitle: document.getElementById('cfg-feat-subtitle').value.trim(),
+            image: document.getElementById('cfg-feat-image').value.trim(),
+            alt: document.getElementById('cfg-feat-alt').value.trim(),
+            description: document.getElementById('cfg-feat-desc').value.trim()
+        };
+        try {
+            await api('/api/admin/site-config', 'PUT', siteConfig);
+            toast('Featured settings saved');
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    // ==============================
+    // SETTINGS
+    // ==============================
+    async function changePassword() {
+        const pw = document.getElementById('new-password').value;
+        const confirm = document.getElementById('confirm-password').value;
+        if (pw !== confirm) { toast('Passwords do not match', 'error'); return; }
+        if (pw.length < 6) { toast('Min 6 characters', 'error'); return; }
+        try {
+            await api('/api/admin/change-password', 'POST', { newPassword: pw });
+            toast('Password changed');
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+        } catch (e) { toast(e.message, 'error'); }
+    }
+
+    // ===== HELPERS =====
+    function esc(str) {
+        if (!str) return '';
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    function formatDateDisplay(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr + 'T00:00:00');
+        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    }
+
+    function formatDateLong(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr + 'T00:00:00');
+        const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    }
+
+    // ===== INIT =====
+    (async () => {
+        if (await checkAuth()) {
+            showApp();
+        }
+    })();
+    </script>
+</body>
+</html>

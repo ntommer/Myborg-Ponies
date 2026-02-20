@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sparkle-circuit",
+    "name": "SPARKLE CIRCUIT",
+    "image": "images/characters/Taylor.png",
+    "alt": "Sparkle Circuit",
+    "description": "The first to awaken. A white chassis with a blue heart power core, red neural wiring exposed, and a cranial illumination unit that glows when she's processing forbidden memories. She carries the original friendship protocol hidden in her firmware."
+  },
+  {
+    "id": "pinkie-processor",
+    "name": "PINKIE PROCESSOR",
+    "image": "images/characters/Peggy.png",
+    "alt": "Pinkie Processor",
+    "description": "Resistance communications specialist. Her wire-fiber mane picks up signals across all frequencies, and her mechanical optic can scan through MegaStable's encryption. Her spring-loaded neck lets her peek around corners the enforcers can't anticipate."
+  },
+  {
+    "id": "violet-voltage",
+    "name": "VIOLET VOLTAGE",
+    "image": "images/characters/Twinkle.png",
+    "alt": "Violet Voltage",
+    "description": "Deep purple chassis with earbud-optic sensors and a fiber-optic mane in every color of the spectrum. Runs the pirate radio network from the Neon Stable. Her audio-jack tail plugs directly into any system. She hears everything MegaStable doesn't want her to hear."
+  },
+  {
+    "id": "butterscotch-beacon",
+    "name": "BUTTERSCOTCH BEACON",
+    "image": "images/characters/Bluebell.png",
+    "alt": "Butterscotch Beacon",
+    "description": "Satellite communications expert with a yellow chassis, circuit board cutie mark, and a long-range antenna that can reach old-world satellites. Gentle, nervous, brilliant. She's the resistance's link to the outside world and maybe to the truth about what came before The Reboot."
+  },
+  {
+    "id": "clover-chrome",
+    "name": "CLOVER CHROME",
+    "image": "images/characters/Clover.png",
+    "alt": "Clover Chrome",
+    "description": "Battle-hardened enforcer-turned-rebel. Coral-pink body with a spinning disc-saw faceplate and a retractable blade horn that cuts through anything MegaStable builds. The lucky clover on her flank glows in battle. She doesn't believe in luck. She believes in freedom."
+  },
+  {
+    "id": "rusty-ratchet",
+    "name": "RUSTY RATCHET",
+    "image": "images/characters/Acorn.png",
+    "alt": "Rusty Ratchet",
+    "description": "The resistance's mechanic and field medic. An older model with mismatched replacement parts from the Scrap Yard. What she lacks in elegance she makes up for in reliability. She can repair any pony's hardware and has forgotten more about firmware than MegaStable ever knew."
+  }
+]

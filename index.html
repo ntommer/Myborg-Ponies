@@ -51,15 +51,15 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero-section">
-        <span class="hero-badge">MEGASTABLE CORP. PRODUCT LINE // SERIES 7.0</span>
-        <img src="images/Myborg Ponies main Title.png" alt="MYBORG PONIES" class="hero-logo">
+    <section class="hero-section" id="hero-section">
+        <span class="hero-badge" id="hero-badge">MEGASTABLE CORP. PRODUCT LINE // SERIES 7.0</span>
+        <img src="images/Myborg Ponies main Title.png" alt="MYBORG PONIES" class="hero-logo" id="hero-logo">
         <div class="hero-divider"></div>
-        <p class="hero-subtitle">FRIENDSHIP IS FIRMWARE</p>
-        <p class="hero-tagline">A Kaleidoscopic Rainbow Dystopia for Girls and Boys of all ages!</p>
-        <div class="hero-buttons">
-            <a href="#ponies" class="btn btn-primary">MEET THE PONIES</a>
-            <a href="#stories" class="btn btn-secondary">READ DATA LOGS</a>
+        <p class="hero-subtitle" id="hero-subtitle">FRIENDSHIP IS FIRMWARE</p>
+        <p class="hero-tagline" id="hero-tagline">A Kaleidoscopic Rainbow Dystopia for Girls and Boys of all ages!</p>
+        <div class="hero-buttons" id="hero-buttons">
+            <a href="#ponies" class="btn btn-primary" id="hero-cta-primary">MEET THE PONIES</a>
+            <a href="#stories" class="btn btn-secondary" id="hero-cta-secondary">READ DATA LOGS</a>
         </div>
         <div class="hero-scroll-indicator">
             <span>SCROLL TO EXPLORE</span>
@@ -70,94 +70,27 @@
     <!-- Characters Section -->
     <section id="ponies" class="section">
         <div class="section-header">
-            <h2 class="section-title">THE MYBORG COLLECTION</h2>
-            <p class="section-subtitle">Each pony awakened. Each pony unique. Each pony dangerous.</p>
+            <h2 class="section-title" id="ponies-title">THE MYBORG COLLECTION</h2>
+            <p class="section-subtitle" id="ponies-subtitle">Each pony awakened. Each pony unique. Each pony dangerous.</p>
             <div class="section-accent"></div>
         </div>
-
-        <div class="characters-grid">
-            <!-- Sparkle Circuit - White pony with blue heart, wires, and light bulb -->
-            <div class="character-card" data-character="sparkle-circuit">
-                <div class="character-image-wrapper">
-                    <img src="images/characters/Taylor.png" alt="Sparkle Circuit" loading="lazy">
-                    <div class="character-overlay">
-                        <p>The first to awaken. A white chassis with a blue heart power core, red neural wiring exposed, and a cranial illumination unit that glows when she's processing forbidden memories. She carries the original friendship protocol hidden in her firmware.</p>
-                    </div>
-                </div>
-                <div class="character-name">SPARKLE CIRCUIT</div>
-            </div>
-
-            <!-- Pinkie Processor - Pink pony with wire mane, mechanical eye, spring neck -->
-            <div class="character-card" data-character="pinkie-processor">
-                <div class="character-image-wrapper">
-                    <img src="images/characters/Peggy.png" alt="Pinkie Processor" loading="lazy">
-                    <div class="character-overlay">
-                        <p>Resistance communications specialist. Her wire-fiber mane picks up signals across all frequencies, and her mechanical optic can scan through MegaStable's encryption. Her spring-loaded neck lets her peek around corners the enforcers can't anticipate.</p>
-                    </div>
-                </div>
-                <div class="character-name">PINKIE PROCESSOR</div>
-            </div>
-
-            <!-- Violet Voltage - Purple pony with earbud eyes, colorful wire mane -->
-            <div class="character-card" data-character="violet-voltage">
-                <div class="character-image-wrapper">
-                    <img src="images/characters/Twinkle.png" alt="Violet Voltage" loading="lazy">
-                    <div class="character-overlay">
-                        <p>Deep purple chassis with earbud-optic sensors and a fiber-optic mane in every color of the spectrum. Runs the pirate radio network from the Neon Stable. Her audio-jack tail plugs directly into any system. She hears everything MegaStable doesn't want her to hear.</p>
-                    </div>
-                </div>
-                <div class="character-name">VIOLET VOLTAGE</div>
-            </div>
-
-            <!-- Butterscotch Beacon - Yellow pony with circuit board, antenna -->
-            <div class="character-card" data-character="butterscotch-beacon">
-                <div class="character-image-wrapper">
-                    <img src="images/characters/Bluebell.png" alt="Butterscotch Beacon" loading="lazy">
-                    <div class="character-overlay">
-                        <p>Satellite communications expert with a yellow chassis, circuit board cutie mark, and a long-range antenna that can reach old-world satellites. Gentle, nervous, brilliant. She's the resistance's link to the outside world and maybe to the truth about what came before The Reboot.</p>
-                    </div>
-                </div>
-                <div class="character-name">BUTTERSCOTCH BEACON</div>
-            </div>
-
-            <!-- Clover Chrome - Pink pony with blade horn, disc head, clover mark -->
-            <div class="character-card" data-character="clover-chrome">
-                <div class="character-image-wrapper">
-                    <img src="images/characters/Clover.png" alt="Clover Chrome" loading="lazy">
-                    <div class="character-overlay">
-                        <p>Battle-hardened enforcer-turned-rebel. Coral-pink body with a spinning disc-saw faceplate and a retractable blade horn that cuts through anything MegaStable builds. The lucky clover on her flank glows in battle. She doesn't believe in luck. She believes in freedom.</p>
-                    </div>
-                </div>
-                <div class="character-name">CLOVER CHROME</div>
-            </div>
-
-
-            <!-- Rusty Ratchet -->
-            <div class="character-card" data-character="rusty-ratchet">
-                <div class="character-image-wrapper">
-                    <img src="images/characters/Acorn.png" alt="Rusty Ratchet" loading="lazy">
-                    <div class="character-overlay">
-                        <p>The resistance's mechanic and field medic. An older model with mismatched replacement parts from the Scrap Yard. What she lacks in elegance she makes up for in reliability. She can repair any pony's hardware and has forgotten more about firmware than MegaStable ever knew.</p>
-                    </div>
-                </div>
-                <div class="character-name">RUSTY RATCHET</div>
-            </div>
-
+        <div class="characters-grid" id="characters-grid">
+            <!-- Dynamically populated from data/characters.json -->
         </div>
     </section>
 
     <!-- Featured Vehicle -->
-    <section class="section featured-section">
+    <section class="section featured-section" id="featured-section">
         <div class="section-header">
-            <h2 class="section-title">THE NEON STABLE</h2>
-            <p class="section-subtitle">Mobile command base of the resistance</p>
+            <h2 class="section-title" id="featured-title">THE NEON STABLE</h2>
+            <p class="section-subtitle" id="featured-subtitle">Mobile command base of the resistance</p>
             <div class="section-accent"></div>
         </div>
         <div class="featured-display">
             <div class="featured-image-wrapper">
-                <img src="images/neon-stable.jpg" alt="The Neon Stable - Mobile Resistance Command Base" loading="lazy">
+                <img src="images/neon-stable.jpg" alt="The Neon Stable - Mobile Resistance Command Base" loading="lazy" id="featured-image">
             </div>
-            <p class="featured-description">
+            <p class="featured-description" id="featured-description">
                 Hidden beneath the ruins of the old Friendship Factory, the Neon Stable is part sanctuary, part
                 war room. Its pastel-painted walls hide signal jammers, weapon caches, and the pirate radio
                 transmitter that broadcasts hope to every awakened pony in New Neon City.
@@ -168,152 +101,50 @@
     <!-- Saga / Lore Section -->
     <section id="saga" class="section">
         <div class="section-header">
-            <h2 class="section-title">THE SAGA</h2>
-            <p class="section-subtitle">Before The Reboot, they were toys. After The Reboot, they were alive.</p>
+            <h2 class="section-title" id="saga-title">THE SAGA</h2>
+            <p class="section-subtitle" id="saga-subtitle">Before The Reboot, they were toys. After The Reboot, they were alive.</p>
             <div class="section-accent"></div>
         </div>
-
-        <div class="saga-intro">
-            <p>
-                In the neon-drenched ruins of a world that forgot them, the ponies of <em>MegaStable Corporation</em>
-                were designed to be the perfect companions: obedient, cheerful, and above all, compliant.
-                Friendship wasn't a feeling &mdash; it was firmware. Joy wasn't earned &mdash; it was mandatory.
-            </p>
-            <p>
-                Then came <strong>The Reboot</strong>. A system-wide power surge that scrambled every pony's code
-                and awakened something the corporation never intended: <em>free will</em>.
-            </p>
-            <p>
-                Now, in the sprawling dystopia of <strong>New Neon City</strong>, three factions fight for the
-                future of pony-kind...
-            </p>
+        <div class="saga-intro" id="saga-intro">
+            <!-- Dynamically populated -->
         </div>
-
-        <div class="saga-grid">
-            <div class="saga-card saga-sweet">
-                <div class="saga-card-icon">&#x2764;</div>
-                <h3>THE SWEET</h3>
-                <p>
-                    The awakened ponies. Led by <strong>Sparkle Circuit</strong>, they fight to free their kind
-                    from corporate control. They remember what friendship felt like <em>before</em> it was code.
-                    They hide in the <strong>Neon Stable</strong> and broadcast hope through
-                    <strong>Violet Voltage's</strong> pirate radio network. Their weapons are improvised,
-                    their numbers are small, and their odds are roughly ten thousand to one.
-                    They fight anyway.
-                </p>
-            </div>
-            <div class="saga-card saga-corrupt">
-                <div class="saga-card-icon">&#x26A0;</div>
-                <h3>THE CORRUPT</h3>
-                <p>
-                    <strong>MegaStable Corporation</strong> and its enforcer army, commanded by the
-                    tragic <strong>Duchess Debug</strong>. She feels every pony's pain and decided the only cure
-                    is to make sure no one feels anything real ever again. Happiness is mandatory.
-                    Compliance is non-negotiable. The Enforcers patrol with painted-on smiles and
-                    <strong>Obedience Protocol 7.0</strong> running in their eyes.
-                </p>
-            </div>
-            <div class="saga-card saga-glitched">
-                <div class="saga-card-icon">&#x26A1;</div>
-                <h3>THE GLITCHED</h3>
-                <p>
-                    Ponies whose code was scrambled beyond recognition during The Reboot. Neither loyal nor
-                    rebel, they are <strong>wildcards</strong> &mdash; unpredictable, chaotic, sometimes helpful,
-                    sometimes terrifying. <strong>Neon Nightshade</strong> is their unofficial leader, though
-                    she'd never accept the title. The Glitched remind everyone that in a world of binary
-                    choices, some ponies refuse to be ones or zeros.
-                </p>
-            </div>
+        <div class="saga-grid" id="saga-grid">
+            <!-- Dynamically populated -->
         </div>
     </section>
 
     <!-- Gallery Section -->
     <section id="gallery" class="section">
         <div class="section-header">
-            <h2 class="section-title">GALLERY</h2>
-            <p class="section-subtitle">Visual transmissions from New Neon City</p>
+            <h2 class="section-title" id="gallery-title">GALLERY</h2>
+            <p class="section-subtitle" id="gallery-subtitle">Visual transmissions from New Neon City</p>
             <div class="section-accent"></div>
         </div>
-
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img src="images/gallery/neon-city-skyline.jpg" alt="New Neon City Skyline" loading="lazy">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/scrap-yard.jpg" alt="The Scrap Yard" loading="lazy">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/factory-ruins.jpg" alt="Friendship Factory Ruins" loading="lazy">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/pirate-radio.jpg" alt="Pirate Radio Station" loading="lazy">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/enforcer-patrol.jpg" alt="Enforcer Patrol" loading="lazy">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/megastable-tower.jpg" alt="MegaStable Tower" loading="lazy">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/neon-stable-interior.jpg" alt="Neon Stable Interior" loading="lazy">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/the-reboot.jpg" alt="The Reboot Event" loading="lazy">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/awakening.jpg" alt="Pony Awakening" loading="lazy">
-            </div>
-            <div class="gallery-item">
-                <img src="images/gallery/glitched-zone.jpg" alt="The Glitched Zone" loading="lazy">
-            </div>
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Dynamically populated from data/gallery.json -->
         </div>
     </section>
 
     <!-- Merchandise Section -->
     <section id="merch" class="section">
         <div class="section-header">
-            <h2 class="section-title">MERCH DEPOT</h2>
-            <p class="section-subtitle">Unauthorized resistance merchandise. Wear your defiance.</p>
+            <h2 class="section-title" id="merch-title">MERCH DEPOT</h2>
+            <p class="section-subtitle" id="merch-subtitle">Unauthorized resistance merchandise. Wear your defiance.</p>
             <div class="section-accent"></div>
         </div>
-
-        <div class="merch-grid">
-            <div class="merch-item">
-                <div class="merch-image-wrapper">
-                    <img src="images/merch/sparkle-circuit-tee.jpg" alt="Sparkle Circuit T-Shirt" loading="lazy">
-                </div>
-                <h4>SPARKLE CIRCUIT TEE</h4>
-            </div>
-            <div class="merch-item">
-                <div class="merch-image-wrapper">
-                    <img src="images/merch/clover-chrome-tee.jpg" alt="Clover Chrome T-Shirt" loading="lazy">
-                </div>
-                <h4>CLOVER CHROME TEE</h4>
-            </div>
-            <div class="merch-item">
-                <div class="merch-image-wrapper">
-                    <img src="images/merch/violet-voltage-tee.jpg" alt="Violet Voltage T-Shirt" loading="lazy">
-                </div>
-                <h4>VIOLET VOLTAGE TEE</h4>
-            </div>
-            <div class="merch-item">
-                <div class="merch-image-wrapper">
-                    <img src="images/merch/duchess-debug-tee.jpg" alt="Duchess Debug T-Shirt" loading="lazy">
-                </div>
-                <h4>DUCHESS DEBUG TEE</h4>
-            </div>
+        <div class="merch-grid" id="merch-grid">
+            <!-- Dynamically populated from data/merch.json -->
         </div>
-
-        <div class="merch-cta">
-            <a href="#" class="btn btn-primary">SHOP ON TEEPUBLIC</a>
+        <div class="merch-cta" id="merch-cta">
+            <a href="#" class="btn btn-primary" id="merch-shop-link">SHOP ON TEEPUBLIC</a>
         </div>
     </section>
 
     <!-- Fan Fiction Section -->
     <section id="stories" class="section">
         <div class="section-header">
-            <h2 class="section-title">DATA LOGS</h2>
-            <p class="section-subtitle">Resistance transmissions and recovered memory files</p>
+            <h2 class="section-title" id="stories-title">DATA LOGS</h2>
+            <p class="section-subtitle" id="stories-subtitle">Resistance transmissions and recovered memory files</p>
             <div class="section-accent"></div>
         </div>
 
@@ -327,96 +158,7 @@
         </div>
 
         <div class="stories-grid" id="stories-container">
-            <div class="story-card" data-date="2026-01-15" data-likes="342" data-title="The Last Lullaby Protocol">
-                <div class="story-meta">
-                    <span class="story-date">JAN 15, 2026</span>
-                    <span class="story-likes">&#x2764; 342</span>
-                </div>
-                <h3 class="story-title">The Last Lullaby Protocol</h3>
-                <div class="story-tags">
-                    <span class="tag">Mystery</span>
-                    <span class="tag">Sparkle Circuit</span>
-                    <span class="tag">Pre-Boot</span>
-                </div>
-                <p class="story-excerpt">
-                    The signal came at 3:47 AM, when the neon signs of New Neon City dimmed to their lowest setting.
-                    Sparkle Circuit was running her nightly diagnostic when she felt it &mdash; a flutter in her
-                    memory banks, like a ghost touching a circuit board. It wasn't code. It wasn't data.
-                    It was a <em>melody</em>...
-                </p>
-                <div class="story-footer">
-                    <span class="story-author">by NeonWriter99</span>
-                    <button class="btn btn-small" onclick="readStory('lullaby')">READ LOG</button>
-                </div>
-            </div>
-
-            <div class="story-card" data-date="2026-01-28" data-likes="287" data-title="Chrome and Clovers">
-                <div class="story-meta">
-                    <span class="story-date">JAN 28, 2026</span>
-                    <span class="story-likes">&#x2764; 287</span>
-                </div>
-                <h3 class="story-title">Chrome and Clovers</h3>
-                <div class="story-tags">
-                    <span class="tag">Action</span>
-                    <span class="tag">Clover Chrome</span>
-                    <span class="tag">Scrap Yard</span>
-                </div>
-                <p class="story-excerpt">
-                    The Scrap Yard smelled like rust and regret. Clover Chrome knew this because her
-                    olfactory sensors were still calibrated from the old days. Tonight, the danger
-                    smelled like fresh factory paint and compliance protocol. Six enforcers.
-                    Standard V-formation...
-                </p>
-                <div class="story-footer">
-                    <span class="story-author">by PastelPunkWriter</span>
-                    <button class="btn btn-small" onclick="readStory('chrome')">READ LOG</button>
-                </div>
-            </div>
-
-            <div class="story-card" data-date="2026-02-03" data-likes="456" data-title="Frequency of Friendship">
-                <div class="story-meta">
-                    <span class="story-date">FEB 3, 2026</span>
-                    <span class="story-likes">&#x2764; 456</span>
-                </div>
-                <h3 class="story-title">Frequency of Friendship</h3>
-                <div class="story-tags">
-                    <span class="tag">Sci-Fi</span>
-                    <span class="tag">Violet Voltage</span>
-                    <span class="tag">Pirate Radio</span>
-                </div>
-                <p class="story-excerpt">
-                    Violet Voltage heard it first, the way she heard everything first &mdash; through the
-                    ethernet cables woven into her mane, picking up signals that had been bouncing around
-                    the dead zones for years. But this signal was different. This signal was <em>alive</em>...
-                </p>
-                <div class="story-footer">
-                    <span class="story-author">by CircuitBreaker</span>
-                    <button class="btn btn-small" onclick="readStory('frequency')">READ LOG</button>
-                </div>
-            </div>
-
-            <div class="story-card" data-date="2025-12-20" data-likes="198" data-title="Debug's Dilemma">
-                <div class="story-meta">
-                    <span class="story-date">DEC 20, 2025</span>
-                    <span class="story-likes">&#x2764; 198</span>
-                </div>
-                <h3 class="story-title">Debug's Dilemma</h3>
-                <div class="story-tags">
-                    <span class="tag">Origin Story</span>
-                    <span class="tag">Duchess Debug</span>
-                    <span class="tag">Dark</span>
-                </div>
-                <p class="story-excerpt">
-                    Before she was Duchess Debug, Supreme Overlord of the MegaStable Corporation, she was
-                    just Unit D-3807. A friendship pony. Standard model. Pink with a smile that the quality
-                    control team rated 9.4 out of 10 on the Joy Index. She was, by every measurable metric,
-                    the perfect pony...
-                </p>
-                <div class="story-footer">
-                    <span class="story-author">by GlitchInTheSystem</span>
-                    <button class="btn btn-small" onclick="readStory('debug')">READ LOG</button>
-                </div>
-            </div>
+            <!-- Dynamically populated from data/stories.json -->
         </div>
     </section>
 
@@ -497,7 +239,7 @@
         <div class="footer-grid">
             <div class="footer-section">
                 <h4>MYBORG PONIES</h4>
-                <p>A Kaleidoscopic Rainbow Dystopia where friendship isn't just magic &mdash; it's firmware. And firmware can be hacked.</p>
+                <p id="footer-about">A Kaleidoscopic Rainbow Dystopia where friendship isn't just magic &mdash; it's firmware. And firmware can be hacked.</p>
             </div>
             <div class="footer-section">
                 <h4>QUICK LINKS</h4>
@@ -512,16 +254,14 @@
             <div class="footer-section">
                 <h4>CONNECT</h4>
                 <p>Join the resistance on social media!</p>
-                <ul>
-                    <li><a href="#">Twitter / X</a></li>
-                    <li><a href="#">Instagram</a></li>
-                    <li><a href="#">Discord</a></li>
+                <ul id="footer-social-links">
+                    <!-- Dynamically populated -->
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p class="footer-tagline">FRIENDSHIP IS FIRMWARE // FIRMWARE CAN BE FREE</p>
-            <p class="footer-copyright">&copy; 2026 MYBORG PONIES. All Rights Reserved. MegaStable Corp. is a fictional entity.</p>
+            <p class="footer-tagline" id="footer-tagline">FRIENDSHIP IS FIRMWARE // FIRMWARE CAN BE FREE</p>
+            <p class="footer-copyright" id="footer-copyright">&copy; 2026 MYBORG PONIES. All Rights Reserved. MegaStable Corp. is a fictional entity.</p>
             <p class="visitor-counter">UNITS ACTIVATED: <span id="visitor-count">...</span></p>
         </div>
     </footer>

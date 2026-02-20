@@ -1,0 +1,12 @@
+[
+  { "id": "1", "image": "images/gallery/neon-city-skyline.jpg", "alt": "New Neon City Skyline" },
+  { "id": "2", "image": "images/gallery/scrap-yard.jpg", "alt": "The Scrap Yard" },
+  { "id": "3", "image": "images/gallery/factory-ruins.jpg", "alt": "Friendship Factory Ruins" },
+  { "id": "4", "image": "images/gallery/pirate-radio.jpg", "alt": "Pirate Radio Station" },
+  { "id": "5", "image": "images/gallery/enforcer-patrol.jpg", "alt": "Enforcer Patrol" },
+  { "id": "6", "image": "images/gallery/megastable-tower.jpg", "alt": "MegaStable Tower" },
+  { "id": "7", "image": "images/gallery/neon-stable-interior.jpg", "alt": "Neon Stable Interior" },
+  { "id": "8", "image": "images/gallery/the-reboot.jpg", "alt": "The Reboot Event" },
+  { "id": "9", "image": "images/gallery/awakening.jpg", "alt": "Pony Awakening" },
+  { "id": "10", "image": "images/gallery/glitched-zone.jpg", "alt": "The Glitched Zone" }
+]

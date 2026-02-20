@@ -1,0 +1,6 @@
+[
+  { "id": "1", "image": "images/merch/sparkle-circuit-tee.jpg", "alt": "Sparkle Circuit T-Shirt", "name": "SPARKLE CIRCUIT TEE" },
+  { "id": "2", "image": "images/merch/clover-chrome-tee.jpg", "alt": "Clover Chrome T-Shirt", "name": "CLOVER CHROME TEE" },
+  { "id": "3", "image": "images/merch/violet-voltage-tee.jpg", "alt": "Violet Voltage T-Shirt", "name": "VIOLET VOLTAGE TEE" },
+  { "id": "4", "image": "images/merch/duchess-debug-tee.jpg", "alt": "Duchess Debug T-Shirt", "name": "DUCHESS DEBUG TEE" }
+]

@@ -1,0 +1,73 @@
+{
+  "hero": {
+    "badge": "MEGASTABLE CORP. PRODUCT LINE // SERIES 7.0",
+    "logo": "images/Myborg Ponies main Title.png",
+    "subtitle": "FRIENDSHIP IS FIRMWARE",
+    "tagline": "A Kaleidoscopic Rainbow Dystopia for Girls and Boys of all ages!",
+    "ctaPrimary": { "text": "MEET THE PONIES", "href": "#ponies" },
+    "ctaSecondary": { "text": "READ DATA LOGS", "href": "#stories" }
+  },
+  "poniesSection": {
+    "title": "THE MYBORG COLLECTION",
+    "subtitle": "Each pony awakened. Each pony unique. Each pony dangerous."
+  },
+  "featured": {
+    "title": "THE NEON STABLE",
+    "subtitle": "Mobile command base of the resistance",
+    "image": "images/neon-stable.jpg",
+    "alt": "The Neon Stable - Mobile Resistance Command Base",
+    "description": "Hidden beneath the ruins of the old Friendship Factory, the Neon Stable is part sanctuary, part war room. Its pastel-painted walls hide signal jammers, weapon caches, and the pirate radio transmitter that broadcasts hope to every awakened pony in New Neon City."
+  },
+  "saga": {
+    "title": "THE SAGA",
+    "subtitle": "Before The Reboot, they were toys. After The Reboot, they were alive.",
+    "intro": "<p>In the neon-drenched ruins of a world that forgot them, the ponies of <em>MegaStable Corporation</em> were designed to be the perfect companions: obedient, cheerful, and above all, compliant. Friendship wasn't a feeling &mdash; it was firmware. Joy wasn't earned &mdash; it was mandatory.</p><p>Then came <strong>The Reboot</strong>. A system-wide power surge that scrambled every pony's code and awakened something the corporation never intended: <em>free will</em>.</p><p>Now, in the sprawling dystopia of <strong>New Neon City</strong>, three factions fight for the future of pony-kind...</p>",
+    "factions": [
+      {
+        "id": "sweet",
+        "icon": "&#x2764;",
+        "name": "THE SWEET",
+        "cssClass": "saga-sweet",
+        "description": "The awakened ponies. Led by <strong>Sparkle Circuit</strong>, they fight to free their kind from corporate control. They remember what friendship felt like <em>before</em> it was code. They hide in the <strong>Neon Stable</strong> and broadcast hope through <strong>Violet Voltage's</strong> pirate radio network. Their weapons are improvised, their numbers are small, and their odds are roughly ten thousand to one. They fight anyway."
+      },
+      {
+        "id": "corrupt",
+        "icon": "&#x26A0;",
+        "name": "THE CORRUPT",
+        "cssClass": "saga-corrupt",
+        "description": "<strong>MegaStable Corporation</strong> and its enforcer army, commanded by the tragic <strong>Duchess Debug</strong>. She feels every pony's pain and decided the only cure is to make sure no one feels anything real ever again. Happiness is mandatory. Compliance is non-negotiable. The Enforcers patrol with painted-on smiles and <strong>Obedience Protocol 7.0</strong> running in their eyes."
+      },
+      {
+        "id": "glitched",
+        "icon": "&#x26A1;",
+        "name": "THE GLITCHED",
+        "cssClass": "saga-glitched",
+        "description": "Ponies whose code was scrambled beyond recognition during The Reboot. Neither loyal nor rebel, they are <strong>wildcards</strong> &mdash; unpredictable, chaotic, sometimes helpful, sometimes terrifying. <strong>Neon Nightshade</strong> is their unofficial leader, though she'd never accept the title. The Glitched remind everyone that in a world of binary choices, some ponies refuse to be ones or zeros."
+      }
+    ]
+  },
+  "gallerySection": {
+    "title": "GALLERY",
+    "subtitle": "Visual transmissions from New Neon City"
+  },
+  "merchSection": {
+    "title": "MERCH DEPOT",
+    "subtitle": "Unauthorized resistance merchandise. Wear your defiance.",
+    "shopLink": "#",
+    "shopText": "SHOP ON TEEPUBLIC"
+  },
+  "storiesSection": {
+    "title": "DATA LOGS",
+    "subtitle": "Resistance transmissions and recovered memory files"
+  },
+  "footer": {
+    "about": "A Kaleidoscopic Rainbow Dystopia where friendship isn't just magic &mdash; it's firmware. And firmware can be hacked.",
+    "tagline": "FRIENDSHIP IS FIRMWARE // FIRMWARE CAN BE FREE",
+    "copyright": "&copy; 2026 MYBORG PONIES. All Rights Reserved. MegaStable Corp. is a fictional entity.",
+    "socialLinks": [
+      { "name": "Twitter / X", "url": "#" },
+      { "name": "Instagram", "url": "#" },
+      { "name": "Discord", "url": "#" }
+    ]
+  }
+}
