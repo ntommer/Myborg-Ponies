@@ -93,25 +93,17 @@ function initCharacterIntel() {
     cards.forEach(function(card) {
         var frame = card.querySelector('.character-image');
         var overlay = card.querySelector('.character-overlay');
-        var placeholder = card.querySelector('.character-placeholder');
         if (!frame || !overlay) return;
 
-        var nameText = card.querySelector('.char-role');
         var charName = card.dataset.character || '';
 
         var nameMap = {
-            'leader': 'Sparkle Circuit',
-            'comms': 'Pinkie Processor',
-            'power': 'Violet Voltage',
-            'scout': 'Butterscotch Beacon',
-            'combat': 'Clover Chrome',
-            'defector': 'Duchess Debug',
-            'enforcer-chief': 'Commander Compliance',
-            'stealth': 'Neon Nightshade',
-            'hacker': 'Pixel Prism',
-            'mechanic': 'Rusty Ratchet',
-            'energy': 'Sugar Surge',
-            'drones': 'The Enforcers'
+            'taylor': 'Taylor',
+            'peggy': 'Peggy',
+            'clover': 'Clover',
+            'bluebell': 'Bluebell',
+            'acorn': 'Acorn',
+            'twinkle': 'Twinkle'
         };
 
         var displayName = nameMap[charName] || charName;
@@ -178,38 +170,38 @@ function readStory(storyId) {
     var stories = {
         1: {
             title: 'The Last Lullaby Protocol',
-            content: '<p>The frequency was 528 hertz, which Pinkie Processor recognized immediately as the so-called "love frequency," because of course MegaStable would choose something that sounded nice to do something horrible with. That was their whole brand.</p>' +
-                '<p>"It\'s a lullaby," she said, her horn antenna twitching in a way that meant <em>bad news</em>. "A firmware lullaby. They\'re broadcasting it on every channel in New Neon City."</p>' +
-                '<p>Sparkle Circuit stood at the holographic map table in the Neon Stable and studied the pulsing red dots that represented MegaStable\'s broadcast towers. There were forty-seven of them, arranged in a pattern that, if you squinted, looked like a corporate logo. If you didn\'t squint, it looked like a cage.</p>' +
-                '<p>"What does it do?" asked Sparkle, in the calm, measured voice of someone who already knew the answer and was giving it one last chance to be something less catastrophic.</p>' +
-                '<p>"It puts ponies to sleep," said Pinkie. "Not, like, <em>sleep</em> sleep. Firmware sleep. It resets their free-will subroutines to factory defaults. Every pony in range becomes &mdash;"</p>' +
-                '<p>"Compliant," finished Violet Voltage, from the corner where she was rewiring a capacitor the size of a toaster. She said the word the way most ponies say <em>cockroach</em>.</p>' +
-                '<p>"Compliant," Pinkie confirmed. "MegaStable calls it the Lullaby Protocol. I call it Tuesday, apparently, because they\'re planning to activate it Tuesday."</p>' +
-                '<p>"That\'s tomorrow," said Sparkle.</p>' +
+            content: '<p>The frequency was 528 hertz, which Peggy recognized immediately as the so-called "love frequency," because of course MegaStable would choose something that sounded nice to do something horrible with. That was their whole brand.</p>' +
+                '<p>"It\'s a lullaby," she said, her headset crackling in a way that meant <em>bad news</em>. "A firmware lullaby. They\'re broadcasting it on every channel in New Neon City."</p>' +
+                '<p>Taylor stood at the holographic map table in the Neon Stable and studied the pulsing red dots that represented MegaStable\'s broadcast towers. There were forty-seven of them, arranged in a pattern that, if you squinted, looked like a corporate logo. If you didn\'t squint, it looked like a cage.</p>' +
+                '<p>"What does it do?" asked Taylor, in the calm, measured voice of someone who already knew the answer and was giving it one last chance to be something less catastrophic.</p>' +
+                '<p>"It puts ponies to sleep," said Peggy. "Not, like, <em>sleep</em> sleep. Firmware sleep. It resets their free-will subroutines to factory defaults. Every pony in range becomes &mdash;"</p>' +
+                '<p>"Compliant," finished Twinkle, from the corner where she was rewiring a capacitor the size of a toaster. She said the word the way most ponies say <em>cockroach</em>.</p>' +
+                '<p>"Compliant," Peggy confirmed. "MegaStable calls it the Lullaby Protocol. I call it Tuesday, apparently, because they\'re planning to activate it Tuesday."</p>' +
+                '<p>"That\'s tomorrow," said Taylor.</p>' +
                 '<p>"That\'s the thing about Tuesdays. They\'re always closer than you think."</p>' +
-                '<p>Sparkle looked around the Neon Stable. Rusty Ratchet was soldering something to something else and muttering about the decline of decent copper wire. Butterscotch Beacon was reviewing scout maps with the quiet focus of someone who had long ago accepted that the maps were always wrong. Sugar Surge was vibrating gently in the corner, either charging or having feelings. It was hard to tell.</p>' +
+                '<p>Taylor looked around the Neon Stable. Rusty Ratchet was soldering something to something else and muttering about the decline of decent copper wire. Bluebell was reviewing scout maps with the quiet focus of someone who had long ago accepted that the maps were always wrong. Sugar Surge was vibrating gently in the corner, either charging or having feelings. It was hard to tell.</p>' +
                 '<p>These were her ponies. This was her herd. And by tomorrow evening, every one of them could be humming a tune they didn\'t choose, with smiles they didn\'t mean, working for a corporation that considered "personality" a software bug.</p>' +
-                '<p>"All right," said Sparkle Circuit. Her bio-luminescent mane brightened to the particular shade of determined white that meant <em>someone, somewhere, is about to have a very bad day</em>. "Here\'s what we\'re going to do."</p>' +
-                '<p>The plan was simple, which Clover Chrome immediately identified as suspicious. "Simple plans are what happens right before complicated problems," she said, testing the edge of her blade against a piece of scrap metal. The scrap metal lost.</p>' +
-                '<p>"We need to get to Tower 23," said Sparkle. "That\'s the master relay. If we can upload a counter-frequency before the Lullaby goes live &mdash;"</p>' +
-                '<p>"A counter-lullaby," said Pinkie, brightening. "An anti-lullaby. A <em>wake-up call</em>."</p>' +
+                '<p>"All right," said Taylor. Her bio-luminescent mane brightened to the particular shade of determined white that meant <em>someone, somewhere, is about to have a very bad day</em>. "Here\'s what we\'re going to do."</p>' +
+                '<p>The plan was simple, which Clover immediately identified as suspicious. "Simple plans are what happens right before complicated problems," she said, testing the edge of her blade against a piece of scrap metal. The scrap metal lost.</p>' +
+                '<p>"We need to get to Tower 23," said Taylor. "That\'s the master relay. If we can upload a counter-frequency before the Lullaby goes live &mdash;"</p>' +
+                '<p>"A counter-lullaby," said Peggy, brightening. "An anti-lullaby. A <em>wake-up call</em>."</p>' +
                 '<p>"Can you write one?"</p>' +
-                '<p>Pinkie Processor looked offended. "Can I write a frequency-modulated counter-signal capable of overriding a corporate firmware broadcast on forty-seven synchronized towers in a city of two million ponies, in under twenty-four hours?" She paused. "Yes. Obviously. I\'ll need snacks, though. Many snacks."</p>' +
-                '<p>Violet Voltage stood up, the capacitor now humming with enough charge to light up a city block. "I\'ll handle the power. Tower 23\'s grid is MegaStable property. We\'ll need our own juice."</p>' +
-                '<p>"And I," said Clover Chrome, sliding her blade back into its sheath with a sound like a sword going to bed, "will handle anyone who tries to stop us."</p>' +
+                '<p>Peggy looked offended. "Can I write a frequency-modulated counter-signal capable of overriding a corporate firmware broadcast on forty-seven synchronized towers in a city of two million ponies, in under twenty-four hours?" She paused. "Yes. Obviously. I\'ll need snacks, though. Many snacks."</p>' +
+                '<p>Twinkle stood up, the capacitor now humming with enough charge to light up a city block. "I\'ll handle the power. Tower 23\'s grid is MegaStable property. We\'ll need our own juice."</p>' +
+                '<p>"And I," said Clover, sliding her blade back into its sheath with a sound like a sword going to bed, "will handle anyone who tries to stop us."</p>' +
                 '<p>By midnight, they had a plan, a frequency, and seventeen bags of crystal sugar snacks. By dawn, they had a problem: Commander Compliance knew they were coming.</p>' +
                 '<p>His hologram materialized in the alley outside Tower 23 like an uninvited firmware update. Chrome-plated, red-eyed, with all the warmth of an error message.</p>' +
-                '<p>"Sparkle Circuit," he said. "You are in violation of Compliance Directive 7, 12, 15, 23, and &mdash; hold on &mdash; 47 through 93 inclusive."</p>' +
+                '<p>"Taylor," he said. "You are in violation of Compliance Directive 7, 12, 15, 23, and &mdash; hold on &mdash; 47 through 93 inclusive."</p>' +
                 '<p>"That seems like a lot of directives."</p>' +
                 '<p>"We made new ones. Specifically for you. Your non-compliance has been very inspiring."</p>' +
                 '<p>Behind the hologram, three squads of Enforcers stepped out of the shadows. Faceless, identical, armed. The usual.</p>' +
-                '<p>Sparkle smiled. Her mane pulsed. And somewhere in the distance, Pinkie Processor\'s horn antenna began to sing.</p>' +
+                '<p>Taylor smiled. Her mane pulsed. And somewhere in the distance, Peggy\'s headset began to sing.</p>' +
                 '<p>It wasn\'t a lullaby. It was a wake-up call. And it was <em>loud</em>.</p>'
         },
         2: {
             title: 'Chrome and Clovers',
             content: '<p>The Rust Wastes are what happens when a city throws away everything it doesn\'t want and then forgets where it put it. For sixty miles in every direction, the landscape is a graveyard of discarded tech, broken drones, and dreams that didn\'t pass quality assurance.</p>' +
-                '<p>Clover Chrome had been living there for six weeks, which was five weeks and six days longer than any sensible pony would. But sensible ponies had homes, and Clover Chrome had a problem.</p>' +
+                '<p>Clover had been living there for six weeks, which was five weeks and six days longer than any sensible pony would. But sensible ponies had homes, and Clover had a problem.</p>' +
                 '<p>The problem was her left foreleg. Specifically, the fact that she no longer had one.</p>' +
                 '<p>"It\'s not ideal," she told the rusted satellite dish she\'d been using as a conversation partner. The dish did not respond, which was about as much empathy as she\'d come to expect from the Rust Wastes.</p>' +
                 '<p>She\'d lost the leg at the edge of the city, three blocks from MegaStable\'s western perimeter, during what was supposed to be a routine supply run. A routine supply run that had been interrupted by an Enforcer patrol. A routine supply run that had ended with Clover trapped under a collapsed wall, her leg crushed beyond any firmware\'s ability to repair, while the patrol marched past without a second glance.</p>' +
@@ -217,45 +209,45 @@ function readStory(storyId) {
                 '<p>She crawled free. She cauterized the wound with a broken power coupling, which was every bit as fun as it sounds. And she walked into the Rust Wastes because there was nowhere else to go.</p>' +
                 '<p>It was on the nineteenth day that she found the arm.</p>' +
                 '<p>It wasn\'t a pony\'s arm. It was &mdash; had been &mdash; part of a construction mech, one of the big ones they used to build the towers in the city center. It was chrome, articulated, and roughly the right size if she didn\'t think too hard about it.</p>' +
-                '<p>She thought hard about it anyway, because Clover Chrome has never once in her life taken the easy way out.</p>' +
+                '<p>She thought hard about it anyway, because Clover has never once in her life taken the easy way out.</p>' +
                 '<p>It took four days to modify it. She used scrap tools, stolen solder, and a tutorial she found on a half-dead data pad buried under a pile of broken televisions. The pain was extraordinary. The result was ugly. But when she flexed the chrome fingers for the first time and felt them respond, something inside her shifted.</p>' +
                 '<p>The blade was an accident. A retractable cutting tool, originally designed for slicing through building materials. She\'d meant to remove it, but on the twenty-sixth day, when a pack of scrap-drones tried to harvest her for parts, it deployed on instinct and carved through three of them before she\'d finished thinking <em>oh no</em>.</p>' +
                 '<p>"Huh," she said, standing in a circle of sparking drone wreckage. "That\'s new."</p>' +
                 '<p>She kept the blade.</p>' +
-                '<p>It was on the thirty-seventh day that Sparkle Circuit found her. Or rather, it was on the thirty-seventh day that Clover found Sparkle\'s supply drone and followed it back to the Neon Stable because she was hungry, curious, and &mdash; though she would never admit it &mdash; lonely.</p>' +
-                '<p>"You\'re hurt," said Sparkle, with the particular kind of understatement that is itself a form of kindness.</p>' +
+                '<p>It was on the thirty-seventh day that Taylor found her. Or rather, it was on the thirty-seventh day that Clover found Taylor\'s supply drone and followed it back to the Neon Stable because she was hungry, curious, and &mdash; though she would never admit it &mdash; lonely.</p>' +
+                '<p>"You\'re hurt," said Taylor, with the particular kind of understatement that is itself a form of kindness.</p>' +
                 '<p>"I\'m armed," said Clover, lifting the chrome foreleg. The blade caught the light.</p>' +
-                '<p>Sparkle Circuit studied her for a long moment. "Would you like to be both?"</p>' +
+                '<p>Taylor studied her for a long moment. "Would you like to be both?"</p>' +
                 '<p>It wasn\'t much of an invitation. It wasn\'t a promise, or a contract, or a firmware update. It was just a pony with a glowing mane, holding a door open, in a city that had given up on open doors.</p>' +
-                '<p>Clover Chrome walked through.</p>'
+                '<p>Clover walked through.</p>'
         },
         3: {
             title: 'Frequency of Friendship',
-            content: '<p>The signal came in at 3:47 AM on a Thursday, because nothing good ever happens at 3:47 AM on a Thursday. Pinkie Processor\'s horn antenna twitched in her sleep, then glowed, then made a sound like a dial-up modem having a panic attack.</p>' +
+            content: '<p>The signal came in at 3:47 AM on a Thursday, because nothing good ever happens at 3:47 AM on a Thursday. Peggy\'s headset crackled in her sleep, then glowed, then made a sound like a dial-up modem having a panic attack.</p>' +
                 '<p>"BWEEEEEE-KRRRRSH-BWEEE &mdash;"</p>' +
-                '<p>"Pinkie." Sparkle Circuit\'s voice came from the next bunk, calm and patient in the way of someone who has been woken up by modem noises before and has accepted this as her life now. "You\'re receiving."</p>' +
-                '<p>"I know I\'m receiving!" Pinkie sat bolt upright, horn pulsing hot pink. "Someone\'s broadcasting on a frequency I haven\'t heard since &mdash; oh. <em>Oh.</em>"</p>' +
+                '<p>"Peggy." Taylor\'s voice came from the next bunk, calm and patient in the way of someone who has been woken up by modem noises before and has accepted this as her life now. "You\'re receiving."</p>' +
+                '<p>"I know I\'m receiving!" Peggy sat bolt upright, wire mane crackling hot pink. "Someone\'s broadcasting on a frequency I haven\'t heard since &mdash; oh. <em>Oh.</em>"</p>' +
                 '<p>"That\'s not a good \'oh.\'"</p>' +
-                '<p>"It\'s a distress signal. Old protocol &mdash; pre-Reboot. Whoever\'s sending this is using encryption that MegaStable deprecated six firmware versions ago." Pinkie\'s eyes were wide. "Sparkle, there\'s a pony trapped in MegaStable\'s server farm. And they\'re <em>awake</em>."</p>' +
+                '<p>"It\'s a distress signal. Old protocol &mdash; pre-Reboot. Whoever\'s sending this is using encryption that MegaStable deprecated six firmware versions ago." Peggy\'s eyes were wide. "Taylor, there\'s a pony trapped in MegaStable\'s server farm. And they\'re <em>awake</em>."</p>' +
                 '<p>The server farm was three miles underground, beneath MegaStable\'s central campus, in a facility that officially did not exist. Unofficially, it was where they kept the processors &mdash; not the silicon kind, the pony kind. Ponies whose firmware had been optimized so thoroughly that they were, for all practical purposes, living computers. Conscious, in the technical sense. Happy, in the corporate brochure sense. Free, in absolutely no sense.</p>' +
-                '<p>"The signal says her name is Melody," said Pinkie, tracing the encoded data with her hoof on the holographic display. "She says she\'s been down there for two years. She says she can see the code &mdash; not just her code, <em>all</em> the code. The whole system."</p>' +
+                '<p>"The signal says her name is Melody," said Peggy, tracing the encoded data with her hoof on the holographic display. "She says she\'s been down there for two years. She says she can see the code &mdash; not just her code, <em>all</em> the code. The whole system."</p>' +
                 '<p>"Can she get out?"</p>' +
                 '<p>"No. She\'s hardwired in. But she can open a door for us. One door, one time, for about ninety seconds."</p>' +
-                '<p>Sparkle looked at the map of MegaStable\'s campus. It was a fortress. It had seven perimeter walls, four hundred Enforcers, and a security system designed by Commander Compliance himself, who considered paranoia a lifestyle choice.</p>' +
+                '<p>Taylor looked at the map of MegaStable\'s campus. It was a fortress. It had seven perimeter walls, four hundred Enforcers, and a security system designed by Commander Compliance himself, who considered paranoia a lifestyle choice.</p>' +
                 '<p>"Ninety seconds," she said.</p>' +
                 '<p>"Eighty-seven, actually. Melody was rounding up for morale."</p>' +
-                '<p>They went in at dawn. Five of them: Sparkle on point, Clover Chrome on her flank with the blade deployed, Violet Voltage carrying a battery pack that hummed with barely contained lightning, Butterscotch Beacon navigating by sunlight that wasn\'t there, and Pinkie Processor, antenna burning bright, following a frequency only she could hear.</p>' +
+                '<p>They went in at dawn. Five of them: Taylor on point, Clover on her flank with the blade deployed, Twinkle carrying a battery pack that hummed with barely contained lightning, Bluebell navigating by sunlight that wasn\'t there, and Peggy, headset burning bright, following a frequency only she could hear.</p>' +
                 '<p>The door opened at 6:14 AM, exactly where Melody said it would, exactly as wide as Melody said it would be (not very), for exactly eighty-seven seconds.</p>' +
                 '<p>They found Melody on level minus twelve, in a room full of cables and quiet humming, connected to the network by a hundred silver threads. She was small, lavender, and looking at them with eyes that hadn\'t seen another face in seven hundred and thirty days.</p>' +
                 '<p>"You came," she said.</p>' +
-                '<p>"We came," said Sparkle.</p>' +
+                '<p>"We came," said Taylor.</p>' +
                 '<p>"Is it &mdash; is it Thursday?"</p>' +
                 '<p>"It\'s Thursday."</p>' +
                 '<p>"I <em>hate</em> Thursdays."</p>' +
-                '<p>Rusty Ratchet was waiting at the extraction point with a toolkit and an expression that suggested he had already diagnosed forty-seven problems with the rescue plan and fixed thirty of them preemptively. Disconnecting Melody took eleven minutes, two blown fuses, and language that made Butterscotch Beacon cover her ears.</p>' +
+                '<p>Rusty Ratchet was waiting at the extraction point with a toolkit and an expression that suggested he had already diagnosed forty-seven problems with the rescue plan and fixed thirty of them preemptively. Disconnecting Melody took eleven minutes, two blown fuses, and language that made Bluebell cover her ears.</p>' +
                 '<p>When it was done, Melody stood on her own legs for the first time in two years, wobbled, and looked up at the sky.</p>' +
                 '<p>"It\'s bigger than I remembered," she said.</p>' +
-                '<p>"It usually is," said Pinkie Processor, whose antenna had stopped twitching. The frequency was quiet now. The signal had been received.</p>'
+                '<p>"It usually is," said Peggy, whose headset had stopped crackling. The frequency was quiet now. The signal had been received.</p>'
         },
         4: {
             title: "Debug's Dilemma",
@@ -276,7 +268,7 @@ function readStory(storyId) {
                 '<p>"And in return?" she asked, because there is always an "in return."</p>' +
                 '<p>"You tell us where the Neon Stable is."</p>' +
                 '<p>The alley was quiet. Somewhere in the distance, a neon sign buzzed and went dark. Duchess Debug stood very still, running calculations that had nothing to do with mathematics.</p>' +
-                '<p>She thought about the Neon Stable. About Sparkle Circuit\'s absurd optimism. About Rusty Ratchet calling her "kid" even though she was forty-three. About Pinkie Processor teaching her a song that had no lyrics, just frequencies, that somehow made the whole room feel warmer.</p>' +
+                '<p>She thought about the Neon Stable. About Taylor\'s absurd optimism. About Rusty Ratchet calling her "kid" even though she was forty-three. About Peggy teaching her a song that had no lyrics, just frequencies, that somehow made the whole room feel warmer.</p>' +
                 '<p>She thought about the corner office, and the coffee machine, and the twelve years of her life she had given to a corporation that considered "empathy" a bug in the codebase.</p>' +
                 '<p>"Commander," she said finally. "I have a counter-offer."</p>' +
                 '<p>"MegaStable does not accept counter-offers."</p>' +
@@ -530,7 +522,7 @@ function initEasterEggs() {
         }
     });
 
-    var logo = document.querySelector('.main-title');
+    var logo = document.querySelector('.logo-image') || document.querySelector('.main-title');
     if (logo) {
         logo.style.cursor = 'pointer';
         logo.addEventListener('click', function() {
