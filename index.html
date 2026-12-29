@@ -45,24 +45,91 @@
                 <div class="header-line toys-header-line"></div>
                 <p class="toys-wave-badge">Wave 1 Available Now!</p>
             </div>
+            <p class="toy-instructions">Click or tap any package to turn it over.</p>
             <div class="toys-grid">
                 <div class="toy-item">
-                    <img src="images/characters/Taylor.webp" alt="Taylor" loading="eager" width="1536" height="1024">
+                    <input class="visually-hidden toy-toggle" type="checkbox" id="toy-taylor-flip" aria-label="Show back of Taylor's package" aria-describedby="toy-taylor-description">
+                    <span class="visually-hidden" id="toy-taylor-description">The back features Peggy, Clover, Bluebell, Acorn, Twinkle.</span>
+                    <label class="toy-flip" for="toy-taylor-flip">
+                        <span class="toy-package" aria-hidden="true">
+                            <img class="toy-face toy-front" src="images/toys/Taylor-front.webp" alt="" loading="eager" width="1440" height="1080" decoding="async">
+                            <img class="toy-face toy-back" src="images/toys/Taylor-back.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                        </span>
+                        <span class="toy-flip-caption" aria-hidden="true">
+                            <span class="toy-front-caption">FRONT &nbsp; · &nbsp; VIEW BACK ↻</span>
+                            <span class="toy-back-caption">BACK &nbsp; · &nbsp; VIEW FRONT ↻</span>
+                        </span>
+                    </label>
                 </div>
                 <div class="toy-item">
-                    <img src="images/characters/Peggy.webp" alt="Peggy" loading="lazy" width="1536" height="1024">
+                    <input class="visually-hidden toy-toggle" type="checkbox" id="toy-peggy-flip" aria-label="Show back of Peggy's package" aria-describedby="toy-peggy-description">
+                    <span class="visually-hidden" id="toy-peggy-description">The back features Taylor, Clover, Bluebell, Acorn, Twinkle.</span>
+                    <label class="toy-flip" for="toy-peggy-flip">
+                        <span class="toy-package" aria-hidden="true">
+                            <img class="toy-face toy-front" src="images/toys/Peggy-front.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                            <img class="toy-face toy-back" src="images/toys/Peggy-back.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                        </span>
+                        <span class="toy-flip-caption" aria-hidden="true">
+                            <span class="toy-front-caption">FRONT &nbsp; · &nbsp; VIEW BACK ↻</span>
+                            <span class="toy-back-caption">BACK &nbsp; · &nbsp; VIEW FRONT ↻</span>
+                        </span>
+                    </label>
                 </div>
                 <div class="toy-item">
-                    <img src="images/characters/Clover.webp" alt="Clover" loading="lazy" width="1536" height="1024">
+                    <input class="visually-hidden toy-toggle" type="checkbox" id="toy-clover-flip" aria-label="Show back of Clover's package" aria-describedby="toy-clover-description">
+                    <span class="visually-hidden" id="toy-clover-description">The back features Taylor, Peggy, Bluebell, Acorn, Twinkle.</span>
+                    <label class="toy-flip" for="toy-clover-flip">
+                        <span class="toy-package" aria-hidden="true">
+                            <img class="toy-face toy-front" src="images/toys/Clover-front.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                            <img class="toy-face toy-back" src="images/toys/Clover-back.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                        </span>
+                        <span class="toy-flip-caption" aria-hidden="true">
+                            <span class="toy-front-caption">FRONT &nbsp; · &nbsp; VIEW BACK ↻</span>
+                            <span class="toy-back-caption">BACK &nbsp; · &nbsp; VIEW FRONT ↻</span>
+                        </span>
+                    </label>
                 </div>
                 <div class="toy-item">
-                    <img src="images/characters/Bluebell.webp" alt="Bluebell" loading="lazy" width="1536" height="1024">
+                    <input class="visually-hidden toy-toggle" type="checkbox" id="toy-bluebell-flip" aria-label="Show back of Bluebell's package" aria-describedby="toy-bluebell-description">
+                    <span class="visually-hidden" id="toy-bluebell-description">The back features Taylor, Peggy, Clover, Acorn, Twinkle.</span>
+                    <label class="toy-flip" for="toy-bluebell-flip">
+                        <span class="toy-package" aria-hidden="true">
+                            <img class="toy-face toy-front" src="images/toys/Bluebell-front.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                            <img class="toy-face toy-back" src="images/toys/Bluebell-back.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                        </span>
+                        <span class="toy-flip-caption" aria-hidden="true">
+                            <span class="toy-front-caption">FRONT &nbsp; · &nbsp; VIEW BACK ↻</span>
+                            <span class="toy-back-caption">BACK &nbsp; · &nbsp; VIEW FRONT ↻</span>
+                        </span>
+                    </label>
                 </div>
                 <div class="toy-item">
-                    <img src="images/characters/Acorn.webp" alt="Acorn" loading="lazy" width="1536" height="1024">
+                    <input class="visually-hidden toy-toggle" type="checkbox" id="toy-acorn-flip" aria-label="Show back of Acorn's package" aria-describedby="toy-acorn-description">
+                    <span class="visually-hidden" id="toy-acorn-description">The back features Taylor, Peggy, Clover, Bluebell, Twinkle.</span>
+                    <label class="toy-flip" for="toy-acorn-flip">
+                        <span class="toy-package" aria-hidden="true">
+                            <img class="toy-face toy-front" src="images/toys/Acorn-front.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                            <img class="toy-face toy-back" src="images/toys/Acorn-back.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                        </span>
+                        <span class="toy-flip-caption" aria-hidden="true">
+                            <span class="toy-front-caption">FRONT &nbsp; · &nbsp; VIEW BACK ↻</span>
+                            <span class="toy-back-caption">BACK &nbsp; · &nbsp; VIEW FRONT ↻</span>
+                        </span>
+                    </label>
                 </div>
                 <div class="toy-item">
-                    <img src="images/characters/Twinkle.webp" alt="Twinkle" loading="lazy" width="1536" height="1024">
+                    <input class="visually-hidden toy-toggle" type="checkbox" id="toy-twinkle-flip" aria-label="Show back of Twinkle's package" aria-describedby="toy-twinkle-description">
+                    <span class="visually-hidden" id="toy-twinkle-description">The back features Taylor, Peggy, Clover, Bluebell, Acorn.</span>
+                    <label class="toy-flip" for="toy-twinkle-flip">
+                        <span class="toy-package" aria-hidden="true">
+                            <img class="toy-face toy-front" src="images/toys/Twinkle-front.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                            <img class="toy-face toy-back" src="images/toys/Twinkle-back.webp" alt="" loading="lazy" width="1440" height="1080" decoding="async">
+                        </span>
+                        <span class="toy-flip-caption" aria-hidden="true">
+                            <span class="toy-front-caption">FRONT &nbsp; · &nbsp; VIEW BACK ↻</span>
+                            <span class="toy-back-caption">BACK &nbsp; · &nbsp; VIEW FRONT ↻</span>
+                        </span>
+                    </label>
                 </div>
             </div>
         </section>

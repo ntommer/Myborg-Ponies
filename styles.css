@@ -348,6 +348,12 @@ body {
     }
 }
 
+.toy-instructions {
+    text-align: center;
+    color: var(--pink-soft);
+    margin: 0 0 18px;
+}
+
 .toys-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -377,16 +383,76 @@ body {
         0 15px 40px rgba(191, 0, 255, 0.5);
 }
 
-.toy-item img {
-    width: 100%;
-    height: auto;
+.toy-flip {
     display: block;
-    transition: transform 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+    perspective: 1000px;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.toy-item:hover img {
-    transform: scale(1.05);
-    filter: brightness(1.1);
+.toy-package {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+.toy-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.toy-back {
+    transform: rotateY(180deg);
+}
+
+.toy-toggle:checked ~ .toy-flip .toy-package {
+    transform: rotateY(180deg);
+}
+
+.toy-flip-caption {
+    display: block;
+    text-align: center;
+    padding: 9px 6px;
+    background: var(--bg-void);
+    color: var(--cyan-neon);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.toy-back-caption,
+.toy-toggle:checked ~ .toy-flip .toy-front-caption {
+    display: none;
+}
+
+.toy-toggle:checked ~ .toy-flip .toy-back-caption {
+    display: inline;
+}
+
+.toy-toggle:focus-visible ~ .toy-flip {
+    outline: 3px solid var(--cyan-neon);
+    outline-offset: -3px;
+    border-radius: 12px;
+}
+
+.toy-item:focus-within {
+    border-color: var(--cyan-neon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toy-package {
+        transition: none;
+    }
 }
 
 @media (max-width: 768px) {
@@ -1479,4 +1545,3 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
-
