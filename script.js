@@ -84,16 +84,15 @@ function initCharacterIntel() {
     function closeAll(except) {
         cards.forEach(function(card) {
             if (card !== except) {
-                var overlay = card.querySelector('.character-overlay');
-                if (overlay) overlay.classList.remove('show');
+                card.classList.remove('open');
             }
         });
     }
 
     cards.forEach(function(card) {
         var frame = card.querySelector('.character-image');
-        var overlay = card.querySelector('.character-overlay');
-        if (!frame || !overlay) return;
+        var info = card.querySelector('.character-info');
+        if (!frame || !info) return;
 
         var charName = card.dataset.character || '';
 
@@ -111,7 +110,7 @@ function initCharacterIntel() {
         var nameEl = document.createElement('h3');
         nameEl.className = 'character-name';
         nameEl.textContent = displayName;
-        overlay.prepend(nameEl);
+        info.prepend(nameEl);
 
         var hint = document.createElement('span');
         hint.className = 'character-hint';
@@ -123,16 +122,16 @@ function initCharacterIntel() {
 
         card.addEventListener('click', function() {
             closeAll(card);
-            overlay.classList.toggle('show');
+            card.classList.toggle('open');
         });
 
         card.addEventListener('keydown', function(e) {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 closeAll(card);
-                overlay.classList.toggle('show');
+                card.classList.toggle('open');
             } else if (e.key === 'Escape') {
-                overlay.classList.remove('show');
+                card.classList.remove('open');
             }
         });
     });
