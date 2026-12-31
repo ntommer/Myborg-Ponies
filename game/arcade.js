@@ -18,8 +18,8 @@
     document.body.append(screen);
     const c = screen.getContext('2d');
     const ink='#090920', gold='#ffda55', cyan='#64fff3', pink='#ff466e', white='#fff7df';
-    let w,h,mode='intro',hero=0,time=0,last=0,hp,boss,round,elapsed,pose,paused,result,raf;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w,h,mode='intro',hero=0,last=0,hp,boss,round,elapsed,pose,paused,result,raf;
+
     function resize(){
         const ratio=innerWidth/innerHeight;
         w=screen.width=Math.round(Math.max(268,224*ratio));
@@ -114,28 +114,6 @@
         }
         c.restore();
     }
-    function intro(){
-        const cols=w>=380?6:3,rows=6/cols;
-        const cell=Math.min(84,Math.floor((w-10)/cols));
-        const scale=Math.min(4,Math.floor((h-108)/rows/21),Math.floor((cell-6)/18));
-        const focus=reduced?hero:Math.floor(time/950)%6;
-        const top=h*.50-rows*(scale*20+16)/2+6;
-        label('M Y B O R G   P O N I E S',w/2,top-33,10,cyan);
-        label('NEON ESCAPE',w/2,top-9,25,gold);
-        cast.forEach(([name,color],i)=>{
-            const x=Math.floor(w/2+(i%cols-(cols-1)/2)*cell);
-            const y=top+Math.floor(i/cols)*(scale*20+16);
-            const active=i===focus;
-            rect(x-cell/2+2,y,cell-4,scale*20+13,active?gold:color);
-            rect(x-cell/2+4,y+2,cell-8,scale*20+9,active?'#642355':'#21133f');
-            for(let k=0;k<scale*20;k+=4)rect(x-cell/2+4,y+2+k,cell-8,1,'#ffffff13');
-            sprite(x,y+20*scale,scale,i);
-            label(name,x,y+20*scale+9,9,active?gold:white);
-        });
-        const footer=top+rows*(scale*20+16);
-        label(cast[focus][0]+' / '+cast[focus][3],w/2,footer+13,10,cyan);
-        label('▶  TAP OR PRESS ENTER',w/2,footer+32,12,gold);
-    }
     const pattern=['jump','slide','slide','jump','slide','jump','jump','slide'];
     function start(){
         mode='fight';
@@ -225,10 +203,10 @@
     function frame(now){
         const dt=Math.min(50,now-last);
         last=now;
-        if(!paused)time+=dt;
+
         update(dt);
         backdrop();
-        if(mode==='intro')intro();else fight();
+        fight();
         raf=requestAnimationFrame(frame);
     }
     function show(){
@@ -240,6 +218,7 @@
     }
     function close(){
         cancelAnimationFrame(raf);
+        splash.remove();
         screen.hidden=true;
         menu.inert=false;
         mode='menu';
@@ -261,7 +240,7 @@
         input(x<54&&y<60?'exit':x>w-55&&y<60?'pause':x<w/2?'jump':'slide');
     });
     window.addEventListener('keydown',e=>{
-        if(screen.hidden)return;
+        if(screen.hidden&&mode!=='intro')return;
         const key={Escape:'exit',KeyP:'pause',ArrowDown:'slide',ArrowUp:'jump',Space:'jump',Enter:'jump'}[e.code];
         if(!key)return;
         e.preventDefault();e.stopImmediatePropagation();
@@ -279,6 +258,13 @@
         hp=3;boss=5;round=0;elapsed=-1250;pose=result=null;
         show();
     });
-    screen.setAttribute('aria-label','Myborg Ponies arcade intro. Press Enter to choose a pony.');
-    show();
+    screen.hidden=true;
+    menu.inert=true;
+    const splash=document.createElement('button');
+    splash.id='taylorSplash';
+    splash.setAttribute('aria-label','Neon Escape featuring Taylor. Start to select a pony.');
+    splash.innerHTML='<span><small>MYBORG PONIES</small>NEON<br><b>ESCAPE</b><br><strong>▶ PRESS START</strong></span>';
+    splash.addEventListener('click',close);
+    document.body.append(splash);
+    splash.focus();
 })();
