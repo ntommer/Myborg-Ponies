@@ -74,10 +74,10 @@
 
         <div class="how-to-play">
             <h3>HOW TO PLAY</h3>
-            <kbd>SPACE</kbd> / <kbd>↑</kbd> / Tap top — Jump (hold for higher)<br>
-            <kbd>↓</kbd> / Swipe down — Slide under barriers<br>
-            Dodge drones, leap firewalls, collect glitch fragments ◆<br>
-            Grab power-ups for special abilities!
+            <kbd>SPACE</kbd> / <kbd>↑</kbd> / Tap — Jump over businessmen<br>
+            <kbd>↓</kbd> / Tap bottom — Slide under drones or dive midair<br>
+            Land on either enemy to bounce and earn 25 points!<br>
+            Jump again during the bounce to clear the next enemy.
         </div>
 
         <div class="high-score-display" id="menuHighScore"></div>
@@ -89,6 +89,7 @@
         <div class="gameover-stats">
             <div class="stat-row">SCORE <span class="stat-value" id="finalScore">0</span></div>
             <div class="stat-row">FRAGMENTS <span class="stat-value" id="finalFragments">0</span></div>
+            <div class="stat-row">STOMPS <span class="stat-value" id="finalStomps">0</span></div>
             <div class="stat-row">DISTANCE <span class="stat-value" id="finalDistance">0</span>m</div>
             <div class="stat-row">OPERATIVE <span class="stat-value" id="finalChar">—</span></div>
             <div class="new-high hidden" id="newHighLabel">★ NEW HIGH SCORE ★</div>
@@ -105,8 +106,8 @@
         <button class="btn-secondary" id="btnResume">RESUME</button>
     </div>
 
-    <script src="game/engine.js?v=1"></script>
-    <script src="game/renderer.js?v=2"></script>
+    <script src="game/engine.js?v=2"></script>
+    <script src="game/renderer.js?v=3"></script>
     <script>
     (function () {
         'use strict';
@@ -148,6 +149,7 @@
         function init() {
             resizeCanvas();
             renderer = new NeonEscapeRenderer(canvas);
+            renderer.resize(engine.w, engine.h);
             window.addEventListener('resize', resizeCanvas);
 
             var hi = engine.highScore;
@@ -216,11 +218,11 @@
             document.addEventListener('keydown', function (e) {
                 if (e.code === 'Space' || e.code === 'ArrowUp') {
                     e.preventDefault();
-                    if (engine.state === 'playing') engine.jump();
+                    if (engine.state === 'playing' && (!e.repeat || engine.player.grounded)) engine.jump();
                 }
                 if (e.code === 'ArrowDown') {
                     e.preventDefault();
-                    if (engine.state === 'playing') engine.slide();
+                    if (!e.repeat && engine.state === 'playing') engine.slide();
                 }
                 if (e.code === 'Escape' || e.code === 'KeyP') {
                     if (engine.state === 'playing') {
@@ -262,6 +264,7 @@
             canvas.addEventListener('touchend', function (e) {
                 e.preventDefault();
                 if (engine.state === 'playing' && swipeStartY !== null) {
+                    engine.jump();
                     engine.releaseJump();
                 }
                 swipeStartY = null;
@@ -290,6 +293,7 @@
             var s = engine.getState();
             document.getElementById('finalScore').textContent = s.score;
             document.getElementById('finalFragments').textContent = s.fragments;
+            document.getElementById('finalStomps').textContent = s.stomps;
             document.getElementById('finalDistance').textContent = Math.floor(s.distance * 0.05);
             document.getElementById('finalChar').textContent = s.charData.name;
             var newHighLabel = document.getElementById('newHighLabel');

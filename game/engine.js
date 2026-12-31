@@ -33,10 +33,10 @@
         { id: 'illusion', name: "Twinkle's Illusion", color: '#BF00FF', effect: 'invincible' }
     ];
 
+    var STOMP_POINTS = 25;
     var OBSTACLE_TYPES = {
-        wall:    { w: 30, h: 60, color: '#FF6B00', label: 'FIREWALL', dodge: 'jump' },
-        drone:   { w: 40, h: 25, color: '#BF00FF', label: 'DRONE', dodge: 'slide' },
-        barrier: { w: 60, h: 35, color: '#DC143C', label: 'BARRIER', dodge: 'slide' }
+        businessman: { w: 46, h: 66, color: '#ff496d' },
+        drone:       { w: 68, h: 34, color: '#54eaff' }
     };
 
     function Engine(canvas) {
@@ -46,6 +46,9 @@
         this.groundY = this.h * GROUND_Y_RATIO;
         this.state = 'menu';
         this.score = 0;
+        this.bonus = 0;
+        this.stomps = 0;
+        this.impact = null;
         this.distance = 0;
         this.fragments = 0;
         this.speed = BASE_SPEED;
@@ -75,12 +78,15 @@
     }
 
     Engine.prototype.resize = function (w, h) {
+        var shift = h * GROUND_Y_RATIO - this.groundY;
+        this.obstacles.forEach(function (ob) { ob.y += shift; });
         this.w = w;
         this.h = h;
         this.groundY = h * GROUND_Y_RATIO;
         if (this.player) {
-            this.player.groundY = this.groundY - this.player.h;
-            if (this.player.y > this.player.groundY) this.player.y = this.player.groundY;
+            this.player.x = w * 0.15;
+            this.player.y += shift;
+            this.player.groundY = this.groundY - this.player.normalH;
         }
     };
 
@@ -100,6 +106,7 @@
             h: ph,
             vy: 0,
             grounded: true,
+            rebound: false,
             sliding: false,
             slideTimer: 0,
             groundY: this.groundY - ph,
@@ -112,6 +119,9 @@
         this.powerup = null;
         this.activePower = null;
         this.score = 0;
+        this.bonus = 0;
+        this.stomps = 0;
+        this.impact = null;
         this.distance = 0;
         this.fragments = 0;
         this.speed = BASE_SPEED * this.charData.speedMod;
@@ -132,14 +142,18 @@
     };
 
     Engine.prototype.jump = function () {
-        if (this.state !== 'playing' || !this.player) return;
-        if (this.player.grounded) {
-            var jv = JUMP_VELOCITY * this.charData.jumpMod;
-            this.player.vy = jv;
-            this.player.grounded = false;
-            this.jumpHeld = true;
-            this.jumpHoldTime = 0;
-        }
+        if (this.state !== 'playing' || this.paused || !this.player) return;
+        var p = this.player;
+        if (!p.grounded && !p.rebound) return;
+        // One extra jump during a rebound lets the player clear a close pair.
+        p.vy = (p.rebound ? -0.42 : JUMP_VELOCITY) * this.charData.jumpMod;
+        p.sliding = false;
+        p.h = p.normalH;
+        if (p.grounded) p.y = p.groundY;
+        p.grounded = false;
+        p.rebound = false;
+        this.jumpHeld = true;
+        this.jumpHoldTime = 0;
     };
 
     Engine.prototype.releaseJump = function () {
@@ -147,8 +161,12 @@
     };
 
     Engine.prototype.slide = function () {
-        if (this.state !== 'playing' || !this.player) return;
-        if (this.player.grounded && !this.player.sliding) {
+        if (this.state !== 'playing' || this.paused || !this.player) return;
+        if (!this.player.grounded) {
+            // A second, deliberate input can bring the hooves down early.
+            this.jumpHeld = false;
+            this.player.vy = Math.max(this.player.vy, 0.7);
+        } else if (!this.player.sliding) {
             this.player.sliding = true;
             this.player.slideTimer = SLIDE_DURATION;
             this.player.h = this.player.slideH;
@@ -158,14 +176,26 @@
 
     Engine.prototype.update = function (dt) {
         if (this.state !== 'playing' || this.paused) return;
+        // Keep fast enemies from skipping the pony during a long frame.
+        var steps = Math.ceil(dt / (1000 / 60));
+        for (var step = 0; step < steps && this.state === 'playing'; step++) {
+            this._step(dt / steps);
+        }
+    };
+
+    Engine.prototype._step = function (dt) {
         var p = this.player;
-        if (!p) return;
+        var oldFeet = p.y + p.h;
 
         var timeScale = 1;
         if (this.activePower && this.activePower.effect === 'slowmo') {
             timeScale = 0.5;
         }
         var adt = dt * timeScale;
+        if (this.impact) {
+            this.impact.age += adt;
+            if (this.impact.age >= 600) this.impact = null;
+        }
 
         // Acorn wild card bursts
         if (this.charData.wildcard) {
@@ -195,7 +225,7 @@
         if (this.jumpHeld && !p.grounded) {
             this.jumpHoldTime += adt;
             if (this.jumpHoldTime < 150) {
-                p.vy += (HIGH_JUMP_VELOCITY - JUMP_VELOCITY) * this.charData.jumpMod * 0.02;
+                p.vy += (HIGH_JUMP_VELOCITY - JUMP_VELOCITY) * this.charData.jumpMod * 0.02 * adt / (1000 / 60);
             }
         }
 
@@ -207,6 +237,7 @@
                 p.y = p.groundY;
                 p.vy = 0;
                 p.grounded = true;
+                p.rebound = false;
                 this.jumpHeld = false;
             }
         }
@@ -224,19 +255,31 @@
         // Move obstacles
         for (var i = this.obstacles.length - 1; i >= 0; i--) {
             var ob = this.obstacles[i];
+            var oldX = ob.x;
             ob.x -= currentSpeed * adt;
             if (ob.x + ob.w < -20) {
                 this.obstacles.splice(i, 1);
                 continue;
             }
-            if (!ob.hit && this._collides(p, ob)) {
+            if (this._landedOn(p, oldFeet, ob, oldX)) {
+                this.obstacles.splice(i, 1);
+                p.y = ob.y - p.h;
+                p.vy = -0.27;
+                p.rebound = true;
+                this.jumpHeld = false;
+                this.stomps++;
+                this.bonus += STOMP_POINTS;
+                this.impact = {
+                    age: 0, x: p.x + p.w / 2, y: ob.y, type: ob.type,
+                    color: ob.color, points: STOMP_POINTS
+                };
+                this._spawnParticles(ob.x + ob.w / 2, ob.y, ob.color, 12);
+            } else if (this._collides(p, ob)) {
                 if (this.activePower && this.activePower.effect === 'destroy') {
-                    ob.hit = true;
                     this._spawnParticles(ob.x + ob.w / 2, ob.y + ob.h / 2, ob.color, 12);
                     this.obstacles.splice(i, 1);
-                    this.score += 25;
+                    this.bonus += 25;
                 } else if (this.activePower && this.activePower.effect === 'invincible') {
-                    ob.hit = true;
                     this._spawnParticles(ob.x + ob.w / 2, ob.y + ob.h / 2, '#D080FF', 8);
                     this.obstacles.splice(i, 1);
                 } else {
@@ -257,7 +300,6 @@
             }
             if (this._collides(p, c)) {
                 this.fragments++;
-                this.score += 10;
                 this._spawnParticles(c.x + c.w / 2, c.y + c.h / 2, '#00FFFF', 8);
                 this.collectibles.splice(j, 1);
             }
@@ -333,7 +375,21 @@
         if (Math.abs(this.shakeX) < 0.5) this.shakeX = 0;
         if (Math.abs(this.shakeY) < 0.5) this.shakeY = 0;
 
-        this.score = Math.floor(this.distance * 0.05) + this.fragments * 10;
+        this.score = Math.floor(this.distance * 0.05) + this.fragments * 10 + this.bonus;
+    };
+
+    Engine.prototype._landedOn = function (p, oldFeet, ob, oldX) {
+        var feet = p.y + p.h;
+        if (p.grounded || p.sliding || p.vy <= 0 || feet <= oldFeet ||
+            oldFeet > ob.y || feet < ob.y) return false;
+
+        // Test the central part of the sprite at the instant the hooves
+        // cross its roof. A later side overlap must not turn into a stomp.
+        var fraction = (ob.y - oldFeet) / (feet - oldFeet);
+        var x = oldX + (ob.x - oldX) * fraction;
+        var center = p.x + p.w / 2;
+        var reach = (p.w + ob.w) * (0.5 - HITBOX_SHRINK);
+        return Math.abs(center - (x + ob.w / 2)) < reach;
     };
 
     Engine.prototype._collides = function (a, b) {
@@ -354,16 +410,11 @@
             w: t.w,
             h: t.h,
             color: t.color,
-            type: key,
-            hit: false
+            type: key
         };
-        if (key === 'drone') {
-            ob.y = this.groundY - 70 - Math.random() * 30;
-        } else if (key === 'barrier') {
-            ob.y = this.groundY - t.h - 20;
-        } else {
-            ob.y = this.groundY - t.h;
-        }
+        // Drones clear a sliding pony (25px), but catch a standing one.
+        var clearance = key === 'drone' ? 29 + Math.random() * 7 : 0;
+        ob.y = this.groundY - t.h - clearance;
         this.obstacles.push(ob);
     };
 
@@ -427,6 +478,8 @@
             powerup: this.powerup,
             activePower: this.activePower,
             score: this.score,
+            stomps: this.stomps,
+            impact: this.impact,
             highScore: this.highScore,
             fragments: this.fragments,
             distance: this.distance,
