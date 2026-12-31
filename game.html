@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NEON ESCAPE — Myborg Ponies</title>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Orbitron:wght@400;700;900&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game/style.css?v=1">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="game-topbar">
+        <a href="index.html">← RETURN TO BASE</a>
+        <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">🔊</button>
+    </div>
+
+    <!-- Canvas -->
+    <div class="game-container">
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- Touch Controls (mobile only) -->
+    <div class="touch-controls" id="touchControls">
+        <div class="touch-zone touch-zone-jump" id="touchJump"></div>
+        <div class="touch-zone touch-zone-slide" id="touchSlide"></div>
+    </div>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <h1 class="game-title">NEON ESCAPE</h1>
+        <p class="game-subtitle">A Myborg Ponies Arcade</p>
+
+        <div class="char-select" id="charSelect">
+            <div class="char-option" data-char="taylor">
+                <img src="images/characters/Taylor.webp" alt="Taylor" loading="lazy">
+                <div class="char-name">TAYLOR</div>
+                <div class="char-desc">Balanced leader</div>
+            </div>
+            <div class="char-option" data-char="peggy">
+                <img src="images/characters/Peggy.webp" alt="Peggy" loading="lazy">
+                <div class="char-name">PEGGY</div>
+                <div class="char-desc">Longer power-ups</div>
+            </div>
+            <div class="char-option" data-char="clover">
+                <img src="images/characters/Clover.webp" alt="Clover" loading="lazy">
+                <div class="char-name">CLOVER</div>
+                <div class="char-desc">Fast but low jump</div>
+            </div>
+            <div class="char-option" data-char="bluebell">
+                <img src="images/characters/Bluebell.webp" alt="Bluebell" loading="lazy">
+                <div class="char-name">BLUEBELL</div>
+                <div class="char-desc">High jumper</div>
+            </div>
+            <div class="char-option" data-char="acorn">
+                <img src="images/characters/Acorn.webp" alt="Acorn" loading="lazy">
+                <div class="char-name">ACORN</div>
+                <div class="char-desc">Wild card bursts</div>
+            </div>
+            <div class="char-option" data-char="twinkle">
+                <img src="images/characters/Twinkle.webp" alt="Twinkle" loading="lazy">
+                <div class="char-name">TWINKLE</div>
+                <div class="char-desc">Longer invincibility</div>
+            </div>
+        </div>
+
+        <button class="btn-play" id="btnPlay" disabled>SELECT A PONY</button>
+
+        <div class="how-to-play">
+            <h3>HOW TO PLAY</h3>
+            <kbd>SPACE</kbd> / <kbd>↑</kbd> / Tap top — Jump (hold for higher)<br>
+            <kbd>↓</kbd> / Swipe down — Slide under barriers<br>
+            Dodge drones, leap firewalls, collect glitch fragments ◆<br>
+            Grab power-ups for special abilities!
+        </div>
+
+        <div class="high-score-display" id="menuHighScore"></div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div class="gameover-overlay hidden" id="gameoverOverlay">
+        <h2 class="gameover-title">SYSTEM CRASH</h2>
+        <div class="gameover-stats">
+            <div class="stat-row">SCORE <span class="stat-value" id="finalScore">0</span></div>
+            <div class="stat-row">FRAGMENTS <span class="stat-value" id="finalFragments">0</span></div>
+            <div class="stat-row">DISTANCE <span class="stat-value" id="finalDistance">0</span>m</div>
+            <div class="stat-row">OPERATIVE <span class="stat-value" id="finalChar">—</span></div>
+            <div class="new-high hidden" id="newHighLabel">★ NEW HIGH SCORE ★</div>
+        </div>
+        <div class="gameover-buttons">
+            <button class="btn-play" id="btnReplay">REBOOT</button>
+            <button class="btn-secondary" id="btnMenu">MAIN MENU</button>
+        </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div class="pause-overlay hidden" id="pauseOverlay">
+        <div class="pause-text">PAUSED</div>
+        <button class="btn-secondary" id="btnResume">RESUME</button>
+    </div>
+
+    <script src="game/engine.js?v=1"></script>
+    <script src="game/renderer.js?v=1"></script>
+    <script>
+    (function () {
+        'use strict';
+
+        var canvas = document.getElementById('gameCanvas');
+        var menuOverlay = document.getElementById('menuOverlay');
+        var gameoverOverlay = document.getElementById('gameoverOverlay');
+        var pauseOverlay = document.getElementById('pauseOverlay');
+        var btnPlay = document.getElementById('btnPlay');
+        var btnReplay = document.getElementById('btnReplay');
+        var btnMenu = document.getElementById('btnMenu');
+        var btnResume = document.getElementById('btnResume');
+        var soundToggle = document.getElementById('soundToggle');
+        var charSelect = document.getElementById('charSelect');
+        var menuHighScore = document.getElementById('menuHighScore');
+
+        var engine = new NeonEscapeEngine(canvas);
+        var renderer;
+        var selectedChar = null;
+        var soundOn = true;
+        var lastTime = 0;
+        var animId = null;
+
+        function resizeCanvas() {
+            var container = canvas.parentElement;
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var w = container.clientWidth;
+            var h = container.clientHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+            var ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            engine.resize(w, h);
+            if (renderer) renderer.resize(w, h);
+        }
+
+        function init() {
+            resizeCanvas();
+            renderer = new NeonEscapeRenderer(canvas);
+            window.addEventListener('resize', resizeCanvas);
+
+            var hi = engine.highScore;
+            if (hi > 0) {
+                menuHighScore.textContent = 'HIGH SCORE: ' + hi;
+            }
+
+            engine.onStateChange = function (state) {
+                if (state === 'playing') {
+                    menuOverlay.classList.add('hidden');
+                    gameoverOverlay.classList.add('hidden');
+                    pauseOverlay.classList.add('hidden');
+                    renderer.clearTrail();
+                } else if (state === 'gameover') {
+                    showGameOver();
+                }
+            };
+
+            setupInput();
+            startLoop();
+        }
+
+        function setupInput() {
+            // Character selection
+            var options = charSelect.querySelectorAll('.char-option');
+            for (var i = 0; i < options.length; i++) {
+                options[i].addEventListener('click', function () {
+                    for (var j = 0; j < options.length; j++) options[j].classList.remove('selected');
+                    this.classList.add('selected');
+                    selectedChar = this.getAttribute('data-char');
+                    engine.selectCharacter(selectedChar);
+                    btnPlay.disabled = false;
+                    btnPlay.textContent = 'RUN, ' + selectedChar.toUpperCase() + '!';
+                });
+            }
+
+            btnPlay.addEventListener('click', function () {
+                if (!selectedChar) return;
+                engine.start();
+            });
+
+            btnReplay.addEventListener('click', function () {
+                engine.start();
+            });
+
+            btnMenu.addEventListener('click', function () {
+                gameoverOverlay.classList.add('hidden');
+                menuOverlay.classList.remove('hidden');
+                engine.state = 'menu';
+                var hi = engine.highScore;
+                if (hi > 0) menuHighScore.textContent = 'HIGH SCORE: ' + hi;
+            });
+
+            btnResume.addEventListener('click', function () {
+                engine.paused = false;
+                pauseOverlay.classList.add('hidden');
+            });
+
+            soundToggle.addEventListener('click', function () {
+                soundOn = !soundOn;
+                soundToggle.textContent = soundOn ? '🔊' : '🔇';
+                soundToggle.classList.toggle('muted', !soundOn);
+            });
+
+            // Keyboard
+            document.addEventListener('keydown', function (e) {
+                if (e.code === 'Space' || e.code === 'ArrowUp') {
+                    e.preventDefault();
+                    if (engine.state === 'playing') engine.jump();
+                }
+                if (e.code === 'ArrowDown') {
+                    e.preventDefault();
+                    if (engine.state === 'playing') engine.slide();
+                }
+                if (e.code === 'Escape' || e.code === 'KeyP') {
+                    if (engine.state === 'playing') {
+                        engine.paused = !engine.paused;
+                        pauseOverlay.classList.toggle('hidden', !engine.paused);
+                    }
+                }
+            });
+
+            document.addEventListener('keyup', function (e) {
+                if (e.code === 'Space' || e.code === 'ArrowUp') {
+                    engine.releaseJump();
+                }
+            });
+
+            // Touch controls
+            var touchJump = document.getElementById('touchJump');
+            var touchSlide = document.getElementById('touchSlide');
+            var swipeStartY = null;
+
+            canvas.addEventListener('touchstart', function (e) {
+                e.preventDefault();
+                if (engine.state === 'playing') {
+                    swipeStartY = e.touches[0].clientY;
+                }
+            }, { passive: false });
+
+            canvas.addEventListener('touchmove', function (e) {
+                e.preventDefault();
+                if (swipeStartY !== null && engine.state === 'playing') {
+                    var dy = e.touches[0].clientY - swipeStartY;
+                    if (dy > 30) {
+                        engine.slide();
+                        swipeStartY = null;
+                    }
+                }
+            }, { passive: false });
+
+            canvas.addEventListener('touchend', function (e) {
+                e.preventDefault();
+                if (engine.state === 'playing' && swipeStartY !== null) {
+                    engine.releaseJump();
+                }
+                swipeStartY = null;
+            }, { passive: false });
+
+            if (touchJump) {
+                touchJump.addEventListener('touchstart', function (e) {
+                    e.preventDefault();
+                    if (engine.state === 'playing') engine.jump();
+                }, { passive: false });
+                touchJump.addEventListener('touchend', function (e) {
+                    e.preventDefault();
+                    engine.releaseJump();
+                }, { passive: false });
+            }
+
+            if (touchSlide) {
+                touchSlide.addEventListener('touchstart', function (e) {
+                    e.preventDefault();
+                    if (engine.state === 'playing') engine.slide();
+                }, { passive: false });
+            }
+        }
+
+        function showGameOver() {
+            var s = engine.getState();
+            document.getElementById('finalScore').textContent = s.score;
+            document.getElementById('finalFragments').textContent = s.fragments;
+            document.getElementById('finalDistance').textContent = Math.floor(s.distance * 0.05);
+            document.getElementById('finalChar').textContent = s.charData.name;
+            var newHighLabel = document.getElementById('newHighLabel');
+            if (s.score >= s.highScore && s.score > 0) {
+                newHighLabel.classList.remove('hidden');
+            } else {
+                newHighLabel.classList.add('hidden');
+            }
+            setTimeout(function () {
+                gameoverOverlay.classList.remove('hidden');
+            }, 600);
+        }
+
+        function startLoop() {
+            lastTime = performance.now();
+            function loop(now) {
+                var dt = Math.min(now - lastTime, 50);
+                lastTime = now;
+
+                engine.update(dt);
+                var state = engine.getState();
+                renderer.draw(state, dt);
+
+                if (state.state === 'gameover') {
+                    renderer.drawGameOver(state);
+                }
+
+                animId = requestAnimationFrame(loop);
+            }
+            animId = requestAnimationFrame(loop);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+    </script>
+</body>
+</html>

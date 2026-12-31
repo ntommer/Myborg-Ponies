@@ -264,9 +264,39 @@ body {
 
 .cta-buttons {
     display: flex;
-    gap: 20px;
+    gap: 15px;
     justify-content: center;
     flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.section-nav {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.section-nav a {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cyan-neon);
+    padding: 6px 14px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 999px;
+    transition: all 0.3s ease;
+}
+
+.section-nav a:hover,
+.section-nav a:focus {
+    color: var(--white);
+    background: rgba(0, 255, 255, 0.15);
+    border-color: var(--cyan-neon);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
 }
 
 /* === TOYS SECTION === */
@@ -725,7 +755,6 @@ body {
     opacity: 0;
 }
 
-.character-overlay.show ~ .character-hint,
 .character-card:focus-visible .character-hint {
     opacity: 0;
 }

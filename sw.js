@@ -1,5 +1,5 @@
-var CACHE_NAME = 'myborg-ponies-v1';
-var urlsToCache = ['/', '/index.html', '/styles.css', '/script.js', '/manifest.json'];
+var CACHE_NAME = 'myborg-ponies-v2';
+var urlsToCache = ['/', '/index.html', '/styles.css', '/script.js', '/manifest.json', '/game.html'];
 
 self.addEventListener('install', function(event) {
     event.waitUntil(
