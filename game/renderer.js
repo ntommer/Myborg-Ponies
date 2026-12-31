@@ -114,6 +114,7 @@
 
         // Particles
         this._drawParticles(ctx, state.particles);
+        if (state.impact) this._drawImpact(ctx, state.impact);
 
         // Active power indicator
         if (state.activePower) this._drawPowerIndicator(ctx, state);
@@ -308,7 +309,9 @@
             shape('M-3 16 H4 V18 H-3Z',glowCol,null);
             ctx.restore();
         }
-        const stride=p.sliding?1.2:p.grounded?Math.sin(phase)*.64:-.85;
+        // Extend the hooves on descent so the feet meet the landing plane.
+        const airborneStride = p.vy > 0 ? -0.12 : -0.85;
+        const stride = p.sliding ? 1.2 : p.grounded ? Math.sin(phase)*.64 : airborneStride;
         leg(-12,stride,true);
         leg(8,-stride,true);
         ctx.save();
@@ -426,77 +429,161 @@
         ctx.globalAlpha = 1;
     };
 
-    Renderer.prototype._drawObstacles = function (ctx, state) {
-        for (var i = 0; i < state.obstacles.length; i++) {
-            var ob = state.obstacles[i];
-            ctx.save();
-            ctx.shadowColor = ob.color;
-            ctx.shadowBlur = 10;
-            ctx.fillStyle = ob.color;
+    // Enemy art is drawn in hitbox coordinates. Cache the static silhouettes.
+    const paths = new Map();
+    function paint(ctx, d, color, edge, width = 1.5) {
+        if (!paths.has(d)) paths.set(d, new Path2D(d));
+        const path = paths.get(d);
+        ctx.fillStyle = color;
+        ctx.fill(path);
+        if (edge) {
+            ctx.lineWidth = width;
+            ctx.strokeStyle = edge;
+            ctx.stroke(path);
+        }
+    }
 
-            if (ob.type === 'drone') {
-                // Drone shape
-                ctx.beginPath();
-                var dx = ob.x + ob.w / 2;
-                var dy = ob.y + ob.h / 2;
-                var hover = Math.sin(this.frameCount * 0.08 + ob.x) * 3;
-                ctx.ellipse(dx, dy + hover, ob.w / 2, ob.h / 3, 0, 0, Math.PI * 2);
-                ctx.fill();
-                // Rotors
-                ctx.strokeStyle = ob.color;
-                ctx.lineWidth = 2;
-                var rotorAngle = this.frameCount * 0.3;
-                ctx.beginPath();
-                ctx.moveTo(dx - 15, dy + hover - 6);
-                ctx.lineTo(dx - 15 + Math.cos(rotorAngle) * 10, dy + hover - 8);
-                ctx.stroke();
-                ctx.beginPath();
-                ctx.moveTo(dx + 15, dy + hover - 6);
-                ctx.lineTo(dx + 15 + Math.cos(rotorAngle + Math.PI) * 10, dy + hover - 8);
-                ctx.stroke();
-                // Eye
-                ctx.fillStyle = '#FF0000';
-                ctx.beginPath();
-                ctx.arc(dx + 5, dy + hover - 2, 3, 0, Math.PI * 2);
-                ctx.fill();
-            } else if (ob.type === 'wall') {
-                // Firewall
-                ctx.fillRect(ob.x, ob.y, ob.w, ob.h);
-                // Fire effect
-                for (var f = 0; f < 4; f++) {
-                    var fy = ob.y - 5 - f * 6;
-                    var fx = ob.x + ob.w / 2 + Math.sin(this.frameCount * 0.1 + f * 2) * 6;
-                    var fireAlpha = 0.5 - f * 0.1;
-                    ctx.fillStyle = 'rgba(255,107,0,' + fireAlpha + ')';
-                    ctx.beginPath();
-                    ctx.arc(fx, fy, 5 - f, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                // Circuitry
-                ctx.strokeStyle = 'rgba(255,255,0,0.4)';
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(ob.x + 5, ob.y + 10);
-                ctx.lineTo(ob.x + ob.w - 5, ob.y + 10);
-                ctx.moveTo(ob.x + ob.w / 2, ob.y + 5);
-                ctx.lineTo(ob.x + ob.w / 2, ob.y + ob.h - 5);
-                ctx.stroke();
-            } else {
-                // Barrier
-                ctx.fillRect(ob.x, ob.y, ob.w, ob.h);
-                // Warning stripes
-                ctx.strokeStyle = 'rgba(255,255,0,0.5)';
-                ctx.lineWidth = 2;
-                for (var s = 0; s < ob.w; s += 12) {
-                    ctx.beginPath();
-                    ctx.moveTo(ob.x + s, ob.y);
-                    ctx.lineTo(ob.x + s + 6, ob.y + ob.h);
-                    ctx.stroke();
-                }
-            }
-            ctx.shadowBlur = 0;
+    function drawBusinessman(ctx, phase) {
+        const ink = '#090821', rim = '#9dbaff', skin = '#ffa571';
+        const suit = '#343063', tie = '#ff2558';
+        const step = Math.sin(phase);
+        ctx.lineJoin = 'round';
+        ctx.fillStyle = '#0e052ab0';
+        ctx.beginPath();
+        ctx.ellipse(23,65,24,4,0,0,2*Math.PI);
+        ctx.fill();
+        // Walking shoes and the crease down each trouser leg.
+        for (const side of [-1,1]) {
+            ctx.save();
+            ctx.translate(22 + side*5, 45);
+            ctx.rotate(side * step * .49);
+            paint(ctx,'M-5 -3 H5 L4 18 H-4Z',side === 1 ? suit : '#222141',ink);
+            paint(ctx,'M-4 1 L-1 4 L-3 15Z',rim);
+            paint(ctx,'M-4 14 L4 15 L5 20 H-10 Q-11 16 -4 14Z',ink,rim,1);
             ctx.restore();
         }
+        // The head stays on the collision plane while the suit moves.
+        ctx.save();
+        ctx.translate(0,Math.abs(step)*1.5);
+        paint(ctx,'M11 26 Q5 26 2 38 L8 41 L15 33Z',suit,rim);
+        paint(ctx,'M3 36 Q-1 39 3 43 L9 42 L9 37Z',skin,ink);
+        paint(ctx,'M9 48 L11 26 L18 22 L30 22 L37 28 L35 48 L23 45 L19 49Z',suit,rim);
+        paint(ctx,'M12 26 L31 26 L20 43Z','#fff4ee');
+        paint(ctx,'M10 25 L17 27 L20 43 L10 33 L14 32Z','#797cca',ink,1);
+        paint(ctx,'M32 24 L23 26 L19 44 L32 33 L27 31Z','#595caa',ink,1);
+        paint(ctx,'M15 26 H23 L20 31 L22 38 L18 43 L15 37 L18 31Z',tie,ink,1);
+        // Bent sleeve and swinging briefcase.
+        paint(ctx,'M32 26 Q42 25 41 40 L33 41 L29 32Z',suit,rim);
+        ctx.save();
+        ctx.translate(37,39);
+        ctx.rotate(-step*.24);
+        paint(ctx,'M-5 0 H5 V6 H-5Z',ink,'#ffd470');
+        paint(ctx,'M-4 -3 H4 V2 L0 4 L-4 2Z',skin,ink);
+        paint(ctx,'M-10 5 H10 V19 H-10Z','#46243d','#ffbf73');
+        paint(ctx,'M-10 5 H10 L8 11 H-8Z','#935058',ink,1);
+        ctx.fillStyle = '#ffe976';
+        ctx.fillRect(-2,9,4,4);
+        ctx.restore();
+        ctx.restore();
+        // Oversized mirrored shades, swept hair, scowl and earpiece.
+        paint(ctx,'M9 7 L31 5 L32 21 L25 27 L11 25 L7 19Z',skin,ink);
+        paint(ctx,'M10 14 L23 17 L18 24 L11 23 L8 19Z','#ffcf98');
+        paint(ctx,'M7 12 Q2 9 5 3 L11 5 Q20 -3 33 3 L38 1 L35 7 Q41 13 32 22 L28 20 L26 10 L15 12Z','#1d1841','#ff85b3');
+        paint(ctx,'M8 7 Q22 -1 32 5 Q23 3 17 8Z','#a6abf4');
+        paint(ctx,'M6 12 L15 14 L29 11 L27 17 L18 20 L15 16 L13 19 L7 18Z',ink,ink);
+        paint(ctx,'M7 13 L14 15 L8 16Z M17 15 L27 12 L22 16Z','#7fffff');
+        paint(ctx,'M11 23 L16 20 L21 23 L16 22Z',ink);
+        paint(ctx,'M29 14 H34 V20 L30 22Z',tie,ink);
+    }
+
+    function drawDrone(ctx, phase) {
+        const ink = '#080721', rim = '#65efff';
+        ctx.lineJoin = 'round';
+        // Counter-rotating turbines and ion exhaust.
+        for (const side of [-1,1]) {
+            ctx.save();
+            ctx.translate(34 + 22*side, 0);
+            const blade = 4 + 9*Math.abs(Math.sin(phase*3 + side));
+            ctx.fillStyle = '#70dcff60';
+            ctx.fillRect(-13,1,26,3);
+            ctx.fillStyle = '#f6ffff';
+            ctx.fillRect(-blade,1,2*blade,2);
+            paint(ctx,'M-2 1 H2 V9 H-2Z','#82b7ff',ink,1);
+            paint(ctx,'M-9 7 H9 L7 20 L4 23 H-4 L-7 20Z','#493596',rim);
+            paint(ctx,'M-9 8 H9 L6 12 H-6Z','#d7faff');
+            paint(ctx,'M-6 16 H6 L4 22 H-4Z',ink);
+            ctx.translate(0,22);
+            ctx.scale(1,.84 + .23*Math.sin(phase*2 + side));
+            paint(ctx,'M-4 0 H4 L0 11Z','#00d9ff');
+            paint(ctx,'M-2 0 H2 L0 7Z','#fff');
+            ctx.restore();
+        }
+        paint(ctx,'M10 13 L25 6 H43 L58 13 L53 24 L43 26 L40 33 H28 L25 26 L15 24Z','#5244a7',rim);
+        paint(ctx,'M13 13 L26 6 H42 L54 13 L42 11 H25Z','#ececff');
+        paint(ctx,'M15 16 H53 L49 22 L39 26 H27 L19 22Z',ink);
+        paint(ctx,'M27 9 H38 L44 16 L41 25 L34 30 L25 27 L21 18Z','#1c1045','#a08aff');
+        ctx.save();
+        ctx.translate(32 + 1.5*Math.sin(phase*.45),19);
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#ff004d';
+        for (const [radius,color] of [[7,'#ff104f'],[4,'#ff9a24'],[2,'white']]) {
+            ctx.beginPath();
+            ctx.arc(0,0,radius,0,Math.PI*2);
+            ctx.fillStyle = color;
+            ctx.fill();
+        }
+        ctx.restore();
+    }
+
+    Renderer.prototype._drawObstacles = function (ctx, state) {
+        for (const ob of state.obstacles) {
+            ctx.save();
+            ctx.translate(ob.x,ob.y);
+            const phase = state.distance * .032;
+            if (ob.type === 'drone') drawDrone(ctx,phase);
+            else drawBusinessman(ctx,phase);
+            ctx.restore();
+        }
+    };
+
+    Renderer.prototype._drawImpact = function (ctx, hit) {
+        const t = hit.age / 600;
+        ctx.save();
+        ctx.translate(hit.x,hit.y);
+        ctx.globalAlpha = Math.min(1,(1-t)*3);
+        if (t < .36) {
+            ctx.strokeStyle = '#fffebb';
+            ctx.lineWidth = 4*(1-t/.36);
+            ctx.beginPath();
+            ctx.ellipse(0,0,12+t*110,4+t*38,0,0,Math.PI*2);
+            ctx.stroke();
+        }
+        // Paperwork scatters from a briefcase, metal shards from a drone.
+        for (let i=0; i<8; i++) {
+            ctx.save();
+            const direction = i%2 ? 1 : -1;
+            ctx.translate(direction*(7+t*(50+i*8)), t*(110*t-50-(i%4)*32));
+            ctx.rotate(direction*(i+9*t));
+            if (hit.type === 'businessman') {
+                ctx.fillStyle = '#fff8dc';
+                ctx.fillRect(-4,-5,8,10);
+                ctx.fillStyle = '#6a4375';
+                ctx.fillRect(-3,-3,6,1);
+                ctx.fillRect(-3,0,4,1);
+            } else {
+                paint(ctx,'M-5 -2 L4 -4 L1 5Z',hit.color,'#fff',1);
+            }
+            ctx.restore();
+        }
+        ctx.font = '900 18px monospace';
+        ctx.textAlign = 'center';
+        ctx.strokeStyle = '#140928';
+        ctx.lineWidth = 4;
+        ctx.fillStyle = '#fff578';
+        const label = '+' + hit.points;
+        ctx.strokeText(label,45,-22-42*t);
+        ctx.fillText(label,45,-22-42*t);
+        ctx.restore();
     };
 
     Renderer.prototype._drawCollectibles = function (ctx, state) {
